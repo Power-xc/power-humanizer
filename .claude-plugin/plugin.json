@@ -1,0 +1,23 @@
+{
+  "name": "power-humanizer",
+  "version": "1.0.0",
+  "description": "AI도 글 쓰는 버릇이 있다. 낱말, 문장 구조, 글의 전개, 과한 구조화까지 그 버릇을 찾아 고치고 글쓴이의 말투는 남기는 한국어 글쓰기 스킬과 훅",
+  "author": {
+    "name": "Power-xc",
+    "url": "https://github.com/Power-xc"
+  },
+  "homepage": "https://github.com/Power-xc/power-humanizer",
+  "repository": "https://github.com/Power-xc/power-humanizer",
+  "license": "MIT",
+  "keywords": [
+    "humanizer",
+    "korean",
+    "writing",
+    "ai-writing",
+    "copywriting",
+    "editing",
+    "anti-slop",
+    "claude-code",
+    "agent-skills"
+  ]
+}

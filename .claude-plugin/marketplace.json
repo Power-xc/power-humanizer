@@ -1,0 +1,28 @@
+{
+  "name": "power-humanizer",
+  "owner": {
+    "name": "Power-xc"
+  },
+  "description": "power-humanizer 플러그인을 설치하는 마켓플레이스",
+  "plugins": [
+    {
+      "name": "power-humanizer",
+      "source": "./",
+      "displayName": "Power Humanizer",
+      "description": "AI도 글 쓰는 버릇이 있다. 낱말, 문장 구조, 글의 전개, 과한 구조화까지 그 버릇을 찾아 고치고 글쓴이의 말투는 남기는 한국어 글쓰기 스킬과 훅",
+      "version": "1.0.0",
+      "category": "writing",
+      "tags": [
+        "humanizer",
+        "korean",
+        "writing",
+        "ai-writing",
+        "copywriting",
+        "editing"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/Power-xc/power-humanizer",
+      "repository": "https://github.com/Power-xc/power-humanizer"
+    }
+  ]
+}
