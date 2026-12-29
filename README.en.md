@@ -16,6 +16,8 @@
 
 AI has writing habits. power-humanizer is a Korean writing skill that finds them in the phrasing, the sentence shapes, the way a text unfolds and the headings nobody needed, then fixes them while keeping the writer's own voice. In Claude Code, hooks also check each reply and ask for one rewrite when a habit is still there.
 
+**If it helps, please give it a ⭐ Star at the top right.** Stars make it easier for people with the same problem to find it.
+
 The skill is written in Korean and its rules target Korean text. It covers translation to and from English, Japanese and Chinese, but it is not a general English humanizer. [docs/skill.en.md](docs/skill.en.md) is an English translation of the skill for reading.
 
 ## Install
@@ -110,5 +112,7 @@ For the plugin, run `/plugin marketplace update power-humanizer` and then `/plug
 ## Contributing
 
 If you see a habit it misses, or a good sentence it catches, leave the sentence in an [issue](https://github.com/Power-xc/power-humanizer/issues). [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a rule. The public repositories whose taxonomies informed this one are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+If your writing came out better, please leave a ⭐ Star at the [top of the repository](https://github.com/Power-xc/power-humanizer).
 
 [MIT](LICENSE)

@@ -16,6 +16,8 @@
 
 AI도 글 쓰는 버릇이 있습니다. power-humanizer는 자주 쓰는 표현부터 문장 구조, 글의 전개, 과한 제목과 목록까지 그 버릇을 찾아 고치고, 글쓴이의 말투는 남기는 한국어 글쓰기 스킬입니다. Claude Code에서는 훅이 답마다 버릇이 남았는지 보고, 남았으면 한 번 다시 쓰게 합니다.
 
+**써 보고 괜찮으면 오른쪽 위 ⭐ Star를 꼭 눌러 주세요.** 스타가 늘수록 같은 고민을 하는 사람이 이 스킬을 찾기 쉬워집니다.
+
 ## 설치
 
 Claude Code에서는 플러그인으로 설치합니다. 스킬과 훅이 함께 들어갑니다.
@@ -203,5 +205,7 @@ AI 판별기를 통과한다고 약속하지 않습니다. 사람처럼 보이�
 ## 함께 만들기
 
 빠진 버릇이나 잘못 걸린 글을 보면 [이슈](https://github.com/Power-xc/power-humanizer/issues)에 그 문장을 남겨 주세요. 규칙을 더하는 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 분류를 참고한 공개 저장소와 라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었습니다.
+
+글이 나아졌다면 [저장소 맨 위](https://github.com/Power-xc/power-humanizer)에서 ⭐ Star도 눌러 주세요.
 
 [MIT](LICENSE)
