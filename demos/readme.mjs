@@ -39,7 +39,7 @@ function marked(s, x, y, size, ink, red, opts, markMore = () => "") {
 }
 
 // 짧은 물음에 돌아온 긴 답장. 마지막에는 물어본 것만 남아 커진다.
-function hero(c) {
+function hero(c, en) {
   const H = 640;
   const LINES = [
     ["내일 약속 안내", 172, 56, "ExtraBold"],
@@ -50,6 +50,7 @@ function hero(c) {
     ["*3. 준비물*: 없음", 536, 44],
     ["*한 줄 요약*: 3시에 봬요!", 616, 44],
   ];
+  const LABEL = { weight: "Bold" };
   const T = 9;
   const pct = (s) => `${((s / T) * 100).toFixed(1)}%`;
   let n = 0;
@@ -63,13 +64,14 @@ function hero(c) {
     return `.w${i}{animation-name:w${i}}@keyframes w${i}{0%,${pct(at)}{stroke-dashoffset:1;opacity:0}${pct(at + 0.02)}{stroke-dashoffset:1;opacity:1}${pct(at + 0.4)},100%{stroke-dashoffset:0;opacity:1}}`;
   }).join("");
   const css =
-    `.t{transform:${place(from)}}` +
+    `.s{opacity:0}.t{transform:${place(from)}}` +
     MOTION(
       `.w{stroke-dasharray:1;animation:${T}s linear infinite}${waves}` +
         `.r{animation:r ${T}s linear infinite}@keyframes r{0%{opacity:0}${pct(0.35)},${pct(4.6)}{opacity:1}${pct(5)},100%{opacity:0}}` +
+        `.s{animation:s ${T}s linear infinite}@keyframes s{0%,${pct(5)}{opacity:0}${pct(5.5)},${pct(8.6)}{opacity:1}100%{opacity:0}}` +
         `.t{animation:t ${T}s linear infinite}@keyframes t{0%{opacity:0;transform:${place(from)}}${pct(0.35)}{opacity:1}${pct(4.8)}{transform:${place(from)};animation-timing-function:cubic-bezier(.7,0,.15,1)}${pct(5.7)},${pct(8.6)}{opacity:1;transform:${place(to)}}100%{opacity:0;transform:${place(to)}}}`,
     );
-  return svg(H, `${text("내일 몇 시에 봐?", 0, 48, 36, c.soft, { weight: "SemiBold" })}${line(`M0 86H${W}`, c.line, 1.5)}<g class="r">${body}</g><path class="t" d="${three.d}" fill="${c.ink}"/>`, css);
+  return svg(H, `${text("내일 몇 시에 봐?", 0, 48, 36, c.soft, { weight: "SemiBold" })}${line(`M0 86H${W}`, c.line, 1.5)}<g class="r">${textEnd(en ? "AI reply" : "AI 답장", W, 48, 36, c.red, LABEL)}${body}</g><g class="s">${textEnd(en ? "With skill" : "스킬 켬", W, 48, 36, c.ink, LABEL)}</g><path class="t" d="${three.d}" fill="${c.ink}"/>`, css);
 }
 
 // 어디서 본 듯한 말들. 하나씩 켜지며 물결줄이 지나간다.
@@ -106,6 +108,68 @@ function phrases(c) {
   const on = (s) => `${((s / T) * 100).toFixed(1)}%`;
   const css = `.p{opacity:0}.on{opacity:1}` + MOTION(`.p{opacity:0;animation:p ${T}s linear infinite}@keyframes p{0%{opacity:0}${on(0.25)},${on(1.5)}{opacity:1}${on(2.6)},100%{opacity:0}}`);
   return svg(590, body, css);
+}
+
+// 일상에서 한 부탁과 답. 위가 AI 가 그냥 낸 답, 아래가 스킬을 켠 답이다. 모두 Claude Sonnet 5.6 이 실제로 낸 글이다.
+const TALKS = {
+  excel: {
+    ask: ["오늘 회사에서 하루종일 엑셀만 했다 눈 빠지는 줄"],
+    before: [
+      ["하루 종일 엑셀이라니, 눈 진짜 고생했겠다", "", "😵"],
+      ["셀 테두리가 눈 감아도 보이는 거 아니야?"],
+      ["*따뜻한 수건 눈에 올리고* 좀 쉬어. 오늘 저녁은 화면 좀 덜 보고."],
+      ["근데 뭘 그렇게 했어? 마감이었어, 아니면 그냥 노가다성 작업?"],
+      ["혹시 반복 작업이면 *함수나 피벗으로 줄일 수 있는지 봐줄게*."],
+    ],
+    after: ["하루 종일 엑셀이면 눈 빠질 만하지.", "무슨 작업이었길래 그렇게 붙들고 있었어?"],
+  },
+  meeting: {
+    ask: ["팀원들한테 내일 회의 10시에서 11시로 바뀌었다고", "메신저로 알려줄 말 써줘. 회의실은 그대로 3층"],
+    before: [["*내일 회의 시간 변경 안내드려요!*", "📢"], ["내일 회의가 10시 → 11시로 변경됐습니다."], ["장소는 그대로 3층 회의실이에요."], ["*일정 확인 부탁드립니다*", "", "🙏"]],
+    after: ["내일 회의 시간이 10시에서 11시로 바뀌었어요.", "회의실은 그대로 3층이에요."],
+  },
+  farewell: {
+    ask: ["퇴사하는 팀장님께 롤링페이퍼에 쓸 말 써줘.", "신입 때 내가 실수했을 때 같이 야근해 주셨어"],
+    before: [
+      ["팀장님, 신입 때 제가 실수하고 *어쩔 줄 몰라 할 때* 같이 남아"],
+      ["야근해 주셨던 거 아직도 기억해요. 그때 정말 든든했고, *덕분에*"],
+      ["*다시 해볼 용기가 났어요*. 저도 *후배가 실수하면 팀장님처럼*"],
+      ["*옆에 있어 주는 선배가 될게요*. 그동안 정말 감사했습니다."],
+      ["어디서든 건강하시고 좋은 일만 가득하세요!"],
+    ],
+    after: ["팀장님, 신입 때 제가 실수한 날 같이 야근해", "주셨던 거 기억하고 있어요. 그때 정말 감사했습니다."],
+  },
+};
+
+function talk({ ask, before, after }) {
+  return (c, en) => {
+    const X = 150;
+    const label = (ko, e, y, fill) => text(en ? e : ko, 0, y, 24, fill, { weight: "Bold", track: -0.02 });
+    // 이모지는 윤곽선으로 바꿀 수 없어 보는 컴퓨터의 글꼴로 그린다
+    const emoji = (e, x, y) => (e ? `<text x="${x}" y="${y}" font-size="30">${e}</text>` : "");
+    let y = 34;
+    let body = label("부탁", "Asked", y, c.soft);
+    for (const s of ask) {
+      body += text(s, X, y, 32, c.soft, { weight: "Medium" });
+      y += 48;
+    }
+    body += line(`M0 ${y - 16}H${W}`, c.line, 1.5);
+    y += 42;
+    body += label("그냥 AI", "AI as is", y, c.red);
+    for (const [s, pre, post] of before) {
+      const x = X + (pre ? 44 : 0);
+      body += emoji(pre, X, y) + marked(s, x, y, 31, c.ink, c.red, { weight: "Medium" }) + emoji(post, x + width(s.replaceAll("*", ""), 31, { weight: "Medium" }) + 10, y);
+      y += 54;
+    }
+    body += line(`M0 ${y - 16}H${W}`, c.ink, 2.5);
+    y += 50;
+    body += label("스킬 켬", "With skill", y - 4, c.ink);
+    for (const s of after) {
+      body += text(s, X, y, 40, c.ink, { weight: "ExtraBold", track: -0.045 });
+      y += 60;
+    }
+    return svg(y - 36, body);
+  };
 }
 
 // 세 모델이 실제로 낸 답의 끝 문장과, 스킬을 켠 뒤의 끝 문장.
@@ -230,8 +294,8 @@ function social(c) {
 }
 
 mkdirSync(OUT, { recursive: true });
-const JOBS = { hero, phrases, endings, counts, results, anatomy };
-const BILINGUAL = new Set(["endings", "counts", "results", "anatomy"]);
+const JOBS = { hero, phrases, excel: talk(TALKS.excel), meeting: talk(TALKS.meeting), farewell: talk(TALKS.farewell), endings, counts, results, anatomy };
+const BILINGUAL = new Set(["hero", "excel", "meeting", "farewell", "endings", "counts", "results", "anatomy"]);
 for (const [name, draw] of Object.entries(JOBS)) {
   for (const [theme, colors] of Object.entries(THEMES)) {
     for (const en of BILINGUAL.has(name) ? [false, true] : [false]) {

@@ -12,29 +12,66 @@
 
 [English](README.en.md)
 
-몇 시에 보냐고 물었는데 제목이 달리고, 번호가 매겨지고, 한 줄 요약까지 붙어 옵니다. power-humanizer는 이런 AI 말버릇을 찾아 고치고 글쓴이의 말투는 남기는 한국어 글쓰기 스킬입니다.
+몇 시에 보냐고 물었는데 안내문이 왔습니다. 틀린 말은 없는데 읽자마자 AI가 쓴 줄 압니다.
+
+power-humanizer는 AI가 이런 티를 내지 않고 쓰게 하는 한국어 글쓰기 스킬입니다. 평소처럼 부탁하면 됩니다.
 
 ### [내 글에 빨간 줄 쳐 보기 →](https://power-xc.github.io/power-humanizer/)
 
-설치 없이 브라우저에서 됩니다. 붙여 넣은 글은 브라우저 밖으로 나가지 않습니다.
+글을 붙여 넣으면 AI 티 나는 데에 빨간 줄을 쳐 줍니다. 설치할 것도 없고, 넣은 글은 브라우저 밖으로 나가지 않습니다.
 
 **재미있거나 쓸모 있었다면 오른쪽 위 ⭐ Star를 꼭 눌러 주세요.** 스타가 늘수록 같은 고민을 하는 사람이 이 스킬을 찾기 쉬워집니다.
+
+## AI에게 말을 걸면 생기는 일
+
+### 푸념했더니 상담이 시작된다
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/excel-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/excel-light.svg" width="100%" alt="오늘 하루종일 엑셀만 했다는 말에 AI는 따뜻한 수건을 권하고 함수로 줄여 주겠다고 한다. 스킬을 켜면 하루 종일 엑셀이면 눈 빠질 만하지, 무슨 작업이었길래 그렇게 붙들고 있었어 하고 답한다">
+</picture>
+
+눈 아프다고 했지 고쳐 달라고 한 적은 없습니다.
+
+### 회의가 한 시간 밀렸을 뿐인데 공지문이 온다
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/meeting-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/meeting-light.svg" width="100%" alt="회의 시간이 바뀌었다고 알려 달라는 부탁에 AI는 확성기 이모지와 제목, 확인 부탁을 붙인다. 스킬을 켜면 내일 회의 시간이 10시에서 11시로 바뀌었어요, 회의실은 그대로 3층이에요 두 문장이다">
+</picture>
+
+이걸 팀 채팅방에 붙여 넣으면 다들 압니다.
+
+### 고맙다는 말에 내가 안 한 다짐이 들어간다
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/farewell-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/farewell-light.svg" width="100%" alt="팀장님 롤링페이퍼를 부탁하자 AI는 용기가 났다, 그런 선배가 되겠다는 말을 지어 넣는다. 스킬을 켜면 신입 때 제가 실수한 날 같이 야근해 주셨던 거 기억하고 있어요, 그때 정말 감사했습니다로 끝난다">
+</picture>
+
+같이 야근해 주셨다고만 적었는데 용기가 났고, 좋은 선배가 되겠다는 약속까지 했습니다. 받는 분은 내가 쓴 말인 줄 압니다.
+
+세 장면 모두 Claude Sonnet 5.6이 실제로 낸 답입니다. 빨간 줄은 부탁하지 않았는데 들어간 말에 그었습니다.
+
+## 어디서 많이 본 말
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/phrases-dark.svg">
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/phrases-light.svg" width="100%" alt="핵심은 세 가지입니다, 좋은 질문이에요, 단순히 기록을 넘어, 결론부터 말씀드리면, 한 줄 요약, 직접 센 값입니다 같은 AI 말투가 하나씩 켜지며 빨간 물결줄이 그어진다">
 </picture>
 
+사람도 쓰는 말이라 한 번 나왔다고 고치지는 않습니다. 되풀이되거나 빼도 뜻이 그대로일 때 고칩니다.
+
 ## 설치
 
-Claude Code에서는 플러그인으로 설치합니다. 스킬과 훅이 함께 들어갑니다.
+Claude Code에서는 플러그인으로 설치합니다. 글을 쓰는 스킬과, 답이 나온 뒤 AI 티를 한 번 더 확인하는 훅이 함께 들어갑니다.
 
 ```text
 /plugin marketplace add Power-xc/power-humanizer
 /plugin install power-humanizer@power-humanizer
 ```
 
-Codex, Cursor, Gemini CLI, Copilot에서는 프로젝트 폴더에서 실행합니다. 훅 없이 스킬만 들어갑니다.
+Codex, Cursor, Gemini CLI, Copilot에서는 프로젝트 폴더에서 실행합니다. 스킬만 들어가고, 답을 다시 확인하는 훅은 빠집니다.
 
 ```sh
 npx github:Power-xc/power-humanizer --tool agents
@@ -50,38 +87,45 @@ claude.ai에서는 [릴리스](https://github.com/Power-xc/power-humanizer/relea
 예전에 쓴 글 세 개 붙일게. 내 말투로 써줘
 ```
 
-## 낱말만 지우면 AI 티가 남는다
+## 낱말만 지우면 티가 남는다
 
-AI에게 AI 티를 빼 달라고 해도 티는 남았습니다. 깃허브에서 스타를 많이 받은 AI 흔적 제거 스킬도 웬만한 것은 다 써 봤지만 만족스럽지 않았습니다. 경쟁사가 실제로 쓰는 말투와 문장을 모아 그걸 바탕으로 쓰게 했더니 나아지긴 했는데, 특유의 느낌은 여전했습니다.
-
-그래서 AI가 쓴 글을 나란히 놓고 봤습니다. 「단순히 ~를 넘어」 같은 말을 다 지워도 글이 비슷했습니다. 첫 문장을 여는 방식, 강조하는 자리, 끝내는 방식이 같았기 때문입니다.
+AI 흔적을 지운다는 스킬은 스타 많은 것부터 웬만큼 다 써 봤는데 만족스럽지 않았습니다. 「단순히 ~를 넘어」 같은 말을 다 지워도 글이 여전히 비슷했습니다. AI 셋에게 같은 낚시 메모를 주고 끝부분만 모아 보니 이유가 보였습니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-dark.svg">
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-light.svg" width="100%" alt="같은 낚시 메모로 AI 셋이 쓴 글의 끝. 다음엔 꼭 잡아 오겠습니다, 다음엔 진짜 잡는다, 다음엔 꼭 한 마리는 잡아 오겠다고. 스킬을 켜면 낚시를 간 건지 라면을 먹으러 간 건지로 끝난다">
 </picture>
 
-세 모델(Claude Opus 5.6, Sonnet 5.6, Haiku 5.5)이 실제로 낸 답에서 옮겼습니다. 셋 다 아무도 하지 않은 「다음엔」 다짐을 했고, 그 뒤에 시키지 않은 해시태그까지 붙였습니다.
-
-사람 글과 세어서 비교하면 모양에서 차이가 더 큽니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-dark.svg">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-light.svg" width="100%" alt="사람 글 2,181편과 Claude 답 5,642개 비교. 괄호 셋 이상 5%와 43%, 화살표 0.6%와 24%, 콜론으로 끝난 줄 0%와 10%, 세 가지 0.6%와 7%, 정리했습니다 0%와 6%">
-</picture>
-
-## 고치는 버릇
+낱말이 달라도 끝내는 방식이 같았습니다. 그래서 이 스킬은 낱말과 함께 글을 여는 방식, 강조하는 자리, 끝내는 방식까지 봅니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-dark.svg">
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-light.svg" width="100%" alt="지은 예문 한 편에 표시한 버릇 일곱 군데. 부탁하지 않은 제목, 앞세우는 표현, A가 아니라 B, 셋으로 묶기, 번역투 위로, 다짐으로 맺기, 시키지 않은 해시태그">
 </picture>
 
-이 밖에 「~함」·「완료」로 끊은 문장, 「뺀 것 / 넣은 것」 같은 틀 제목, 말하지 않은 감동이나 약속을 지어내는 것도 고칩니다. 전체 목록과 그대로 두는 경우는 [tells.md](skills/natural-voice/references/tells.md)에 있습니다. 사람도 쓰는 말이라 낱말 하나만 보고 고치지는 않고, 되풀이되거나 하는 일이 없을 때 고칩니다.
+설명하려고 지은 예문입니다. 전체 목록은 [tells.md](skills/natural-voice/references/tells.md)에 있습니다.
 
-## 같은 부탁, 스킬을 켠 뒤
+## 내 말투는 남는다
 
-모두 Claude Sonnet 5.6이 실제로 낸 답입니다. 두 번째와 세 번째 예의 후는 1.0.0을 다듬기 전 버전에서 나왔습니다.
+농담, 음슴체, 짧게 끊는 버릇은 고치지 않습니다. 예전에 쓴 글을 두세 개 붙이고 「내 말투로 써줘」라고 하면 문장 길이와 어미, 웃음을 넣는 방식까지 맞춥니다. 「오타만 봐줘」라고 하면 오타만 봅니다. 비교표나 설치 순서처럼 나눠야 읽기 쉬운 글은 표와 번호를 그대로 씁니다.
+
+## 60번 비교한 결과
+
+같은 부탁을 스킬 없이 한 번, 켜고 한 번 시킨 뒤 다른 AI에게 어느 쪽인지 알리지 않고 고르게 했습니다. 60번 가운데 44번은 스킬을 켠 답이 뽑혔습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-light.svg" width="100%" alt="60쌍 비교. 더 나은 답으로 뽑힘 14 대 44, 없던 일을 지어냄 31 대 0, 필요 없이 길어짐 33 대 0, 안 시킨 것을 붙임 22 대 1, 내용이 얇음 0 대 22">
+</picture>
+
+메모가 너무 짧으면 지어내지 않는 만큼 글이 밋밋해질 수 있습니다. 있었던 일을 한두 가지 더 적어 주면 나아집니다. 사람이 매긴 점수는 아직 없습니다.
+
+## 더 알아보기
+
+<details>
+<summary><b>긴 글은 어떻게 달라지나: 인스타 글, 리뷰 답글, 팀 공지</b></summary>
+
+모두 Claude Sonnet 5.6이 실제로 낸 답입니다. 리뷰 답글과 팀 공지의 후는 1.0.0을 다듬기 전 버전에서 나왔습니다.
 
 **인스타 글**: 아빠랑 낚시 갔는데 한 마리도 못 잡고 컵라면만 세 개 먹고 옴
 
@@ -105,9 +149,6 @@ AI에게 AI 티를 빼 달라고 해도 티는 남았습니다. 깃허브에서 
 
 </td></tr>
 </table>
-
-<details>
-<summary>리뷰 답글과 팀 공지도 보기</summary>
 
 **별점 2점 답글**: 「국물이 미지근하게 왔어요. 맛은 괜찮았는데.」
 
@@ -154,15 +195,31 @@ AI에게 AI 티를 빼 달라고 해도 티는 남았습니다. 깃허브에서 
 
 </details>
 
-비교표, 체크리스트, 설치 순서처럼 나눠야 읽기 쉬운 글은 표와 번호를 그대로 씁니다.
+<details>
+<summary><b>사람 글과 세어서 비교한 수치</b></summary>
 
-## 글쓴이의 말투를 남긴다
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-light.svg" width="100%" alt="사람 글 2,181편과 Claude 답 5,642개 비교. 괄호 셋 이상 5%와 43%, 화살표 0.6%와 24%, 콜론으로 끝난 줄 0%와 10%, 세 가지 0.6%와 7%, 정리했습니다 0%와 6%">
+</picture>
 
-AI 말투를 지우려다 모든 글이 짧은 구어체가 되면 그것도 한 가지 AI 말투입니다. 그래서 글쓴이가 고른 낱말, 높임, 농담, 음슴체, 짧게 끊는 호흡은 그대로 둡니다. 「오타만」이라고 하면 맞춤법만 보고, 「이거 어때?」라고 물으면 의견을 말할 뿐 새로 쓰지 않습니다. 숫자와 조건, 약속의 세기도 바꾸지 않습니다.
+사람 글은 국민청원과 에세이이고 Claude 답은 대부분 작업 보고라서, 정확한 배수보다 차이의 크기만 봐 주세요.
 
-예전에 쓴 글을 두세 개 붙이고 「내 말투로」라고 하면 문장 길이와 어미, 웃음을 넣는 방식을 찾아 맞춥니다.
+</details>
 
-## 동작
+<details>
+<summary><b>비교 방법과 한계</b></summary>
+
+2026년 12월 29일에 글 부탁 20개를 세 모델(Opus 5.6, Sonnet 5.6, Haiku 5.5)에 스킬 없이 한 번, 스킬을 읽힌 뒤 한 번 돌려 60쌍을 만들었습니다.
+
+나머지 2쌍은 비겼습니다. 약한 곳은 얇은 글입니다. 메모가 짧을 때 지어내지 않으려다 밋밋해지는 경우가 있고, 특히 광고 문구와 위로하는 말에서 그렇습니다. 메모에 있었던 일을 더 적어 주면 쓸 거리가 늘어납니다. 버릇 규칙에는 스킬 없는 답의 76.7%, 스킬을 쓴 답의 3.3%가 걸렸습니다. 이 60개를 보고 만든 규칙이라 76.7%는 높게 나온 값입니다. 처음 보는 글에서는 사람 에세이 181편 가운데 2.8%, 국민청원 4,000편 가운데 2.5%, 2025년에 나온 다른 AI 글 590편 가운데 19.3%가 걸렸습니다.
+
+비교는 1.0.0으로 했습니다. 채점도 AI가 한 번 했고, 사람이 매긴 점수는 아직 없습니다. 문항과 기준, 앞서 돌린 38문항의 결과는 [평가 문서](docs/evaluation.md)에 있습니다.
+
+</details>
+
+<details>
+<summary><b>훅이 하는 일과 끄는 법</b></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/docs/architecture/flow-dark.svg">
@@ -178,7 +235,10 @@ AI 말투를 지우려다 모든 글이 짧은 구어체가 되면 그것도 한
 | `HUMANIZER_OFF=1`            | 훅을 모두 끈다                   |
 | `HUMANIZER_KEEP_SIGNATURE=1` | AI 서명은 검사하지 않고 그대로 둔다 |
 
-## 파일에서 버릇 찾기
+</details>
+
+<details>
+<summary><b>파일 여러 개를 한 번에 검사하기</b></summary>
 
 한 편이면 [체험 페이지](https://power-xc.github.io/power-humanizer/)가 빠르고, 파일이 여럿이면 `check`로 봅니다. 고치지는 않고 줄마다 무엇이 걸렸는지, 어떻게 고치는지, 언제 그대로 둬도 되는지 알려 줍니다. `--json`을 붙이면 다른 도구에서 읽을 수 있습니다.
 
@@ -194,26 +254,18 @@ post.md:5 [확인] 「다음엔 꼭 완주하겠습니다」 「다음엔」 다
 
 걸렸다고 AI가 쓴 글이라는 뜻은 아닙니다. 사람이 쓴 글도 2~3%는 걸립니다.
 
-## 재어 본 결과
+</details>
 
-2026년 12월 29일에 글 부탁 20개를 세 모델(Opus 5.6, Sonnet 5.6, Haiku 5.5)에 스킬 없이 한 번, 스킬을 읽힌 뒤 한 번 돌려 60쌍을 만들었습니다. 다른 AI에게 어느 쪽이 스킬을 쓴 답인지 알리지 않고 고르게 했습니다.
+<details>
+<summary><b>새 버전으로 바꾸기</b></summary>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-dark.svg">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-light.svg" width="100%" alt="60쌍 비교. 더 나은 답으로 뽑힘 14 대 44, 없던 일을 지어냄 31 대 0, 필요 없이 길어짐 33 대 0, 안 시킨 것을 붙임 22 대 1, 내용이 얇음 0 대 22">
-</picture>
+플러그인은 `/plugin marketplace update power-humanizer` 다음 `/plugin update power-humanizer@power-humanizer`를 실행합니다. `npx`로 설치했으면 같은 명령을 다시 실행합니다. 직접 고친 스킬은 덮어쓰지 않고 알려 주며, 덮어쓰려면 `--force`를 붙입니다.
 
-나머지 2쌍은 비겼습니다. 약한 곳은 얇은 글입니다. 메모가 짧을 때 지어내지 않으려다 밋밋해지는 경우가 있고, 특히 광고 문구와 위로하는 말에서 그렇습니다. 메모에 있었던 일을 더 적어 주면 쓸 거리가 늘어납니다. 버릇 규칙에는 스킬 없는 답의 76.7%, 스킬을 쓴 답의 3.3%가 걸렸습니다. 이 60개를 보고 만든 규칙이라 76.7%는 높게 나온 값입니다. 처음 보는 글에서는 사람 에세이 181편 가운데 2.8%, 국민청원 4,000편 가운데 2.5%, 2025년에 나온 다른 AI 글 590편 가운데 19.3%가 걸렸습니다.
-
-비교는 1.0.0으로 했습니다. 채점도 AI가 한 번 했고, 사람이 매긴 점수는 아직 없습니다. 문항과 기준, 앞서 돌린 38문항의 결과는 [평가 문서](docs/evaluation.md)에 있습니다.
+</details>
 
 ## 하지 않는 일
 
 AI 판별기를 통과한다고 약속하지 않습니다. 사람처럼 보이려고 오타나 「ㅋㅋ」를 심지도 않습니다. 광고·협찬 표시와 AI 작성 표시처럼 남겨야 하는 표시는 지우지 않습니다.
-
-## 새 버전으로 바꾸기
-
-플러그인은 `/plugin marketplace update power-humanizer` 다음 `/plugin update power-humanizer@power-humanizer`를 실행합니다. `npx`로 설치했으면 같은 명령을 다시 실행합니다. 직접 고친 스킬은 덮어쓰지 않고 알려 주며, 덮어쓰려면 `--force`를 붙입니다.
 
 ## 함께 만들기
 
