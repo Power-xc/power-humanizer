@@ -1,0 +1,43 @@
+{
+  "name": "power-humanizer",
+  "version": "1.0.0",
+  "description": "AI도 글 쓰는 버릇이 있다. 낱말, 문장 구조, 글의 전개, 과한 구조화까지 그 버릇을 찾아 고치고 글쓴이의 말투는 남기는 한국어 글쓰기 스킬과 훅",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Power-xc",
+  "homepage": "https://github.com/Power-xc/power-humanizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Power-xc/power-humanizer.git"
+  },
+  "keywords": [
+    "humanizer",
+    "korean",
+    "writing",
+    "ai-writing",
+    "copywriting",
+    "editing",
+    "anti-slop",
+    "claude-code",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "power-humanizer": "scripts/cli.mjs"
+  },
+  "files": [
+    ".claude-plugin",
+    "hooks",
+    "lib",
+    "scripts",
+    "skills"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test \"tests/**/*.test.mjs\"",
+    "zip": "node scripts/build-zip.mjs"
+  }
+}
