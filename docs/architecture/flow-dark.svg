@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="233" viewBox="-4 -4 878 233" role="img" aria-label="부탁이 들어오면 시작 훅이 기준을 넣고, natural-voice 스킬이 상황별 문서를 읽어 글을 쓴다. 종료 훅이 버릇 규칙으로 답을 검사해 걸리면 한 번 다시 쓰게 하고, 통과하면 내보낸다">
+<defs><marker id="head-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path d="M150 50 L232 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M392 50 L474 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M710 50 L644 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M535 80 L535 160" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M583 160 L583 80" fill="none" stroke="#656c76" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<text x="591" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">걸리면 한 번 다시</text>
+<path d="M710 190 L644 190" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M474 190 L392 190" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<text x="433" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#9198a1" text-anchor="middle">통과</text>
+<rect x="0.5" y="20.5" width="150" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="75" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">부탁</text>
+<text x="75" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">대화 · 써줘 · 고쳐줘</text>
+<rect x="232.5" y="20.5" width="160" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="312" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">시작 훅</text>
+<text x="312" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">기준과 상황을 넣음</text>
+<rect x="474.5" y="20.5" width="170" height="60" rx="8" fill="none" stroke="#4493f8" stroke-width="1"/>
+<text x="559" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#4493f8" text-anchor="middle">natural-voice</text>
+<text x="559" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">쓰고 다듬기</text>
+<rect x="474.5" y="160.5" width="170" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="559" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">종료 훅</text>
+<text x="559" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">버릇이 남았는지 봄</text>
+<rect x="232.5" y="160.5" width="160" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="312" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">나가는 글</text>
+<text x="312" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">고친 이유는 안 붙임</text>
+<rect x="710.5" y="10.5" width="160" height="80" rx="8" fill="none" stroke="#3d444d" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="790" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">상황별 문서</text>
+<text x="790" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">SNS · 광고 · 업무</text>
+<text x="790" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">긴 글 · 번역 · 대화</text>
+<path d="M710.5 161.5 a80 6 0 0 1 160 0 v58 a80 6 0 0 1 -160 0 z M710.5 161.5 a80 6 0 0 0 160 0" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="790" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">버릇 규칙</text>
+<text x="790" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">표현 · 구조 · 맺음</text>
+</svg>

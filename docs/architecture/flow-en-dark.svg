@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="878" height="233" viewBox="-4 -4 878 233" role="img" aria-label="A start hook adds the baseline to every request, the natural-voice skill reads the guide for the situation and writes, and a stop hook checks the reply against the habit rules, asking for one rewrite when something is caught">
+<defs><marker id="head-dark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path d="M150 50 L232 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M392 50 L474 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M710 50 L644 50" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M535 80 L535 160" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M583 160 L583 80" fill="none" stroke="#656c76" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<text x="591" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#9198a1" text-anchor="start">caught: rewrite once</text>
+<path d="M710 190 L644 190" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<path d="M474 190 L392 190" fill="none" stroke="#656c76" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#head-dark)"/>
+<text x="433" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11" font-weight="400" fill="#9198a1" text-anchor="middle">pass</text>
+<rect x="0.5" y="20.5" width="150" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="75" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Request</text>
+<text x="75" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">chat · write · edit</text>
+<rect x="232.5" y="20.5" width="160" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="312" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Start hook</text>
+<text x="312" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">adds the baseline</text>
+<rect x="474.5" y="20.5" width="170" height="60" rx="8" fill="none" stroke="#4493f8" stroke-width="1"/>
+<text x="559" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#4493f8" text-anchor="middle">natural-voice</text>
+<text x="559" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">write and edit</text>
+<rect x="474.5" y="160.5" width="170" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="559" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Stop hook</text>
+<text x="559" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">looks for habits</text>
+<rect x="232.5" y="160.5" width="160" height="60" rx="8" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="312" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Final text</text>
+<text x="312" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">no edit notes</text>
+<rect x="710.5" y="10.5" width="160" height="80" rx="8" fill="none" stroke="#3d444d" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="790" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Situation guides</text>
+<text x="790" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">social · ads · work</text>
+<text x="790" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">long form · languages</text>
+<path d="M710.5 161.5 a80 6 0 0 1 160 0 v58 a80 6 0 0 1 -160 0 z M710.5 161.5 a80 6 0 0 0 160 0" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text x="790" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="middle">Habit rules</text>
+<text x="790" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="400" fill="#9198a1" text-anchor="middle">phrase · shape · ending</text>
+</svg>
