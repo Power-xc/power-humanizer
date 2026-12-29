@@ -33,9 +33,9 @@ Node.js 22 이상이면 되고 설치할 패키지는 없습니다.
 
 ## 데모
 
-README의 움직이는 그림은 `demos/`에서 만듭니다. Chrome과 ffmpeg가 필요합니다.
+README 그림은 `demos/readme.mjs`가 SVG로 그립니다. [Pretendard](https://github.com/orioncactus/pretendard) OTF 글꼴이 필요하고, 공유 이미지를 찍을 때 Chrome을 씁니다.
 
 ```sh
 cd demos && npm install
-CHROME_PATH=<Chrome 실행 파일> node render.mjs
+PRETENDARD_DIR=<글꼴 폴더> CHROME_PATH=<Chrome 실행 파일> node readme.mjs
 ```

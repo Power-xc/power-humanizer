@@ -1,4 +1,7 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero.gif" width="880" alt="Someone asks what time to meet tomorrow and gets a reply with a title, numbered items and a one-line summary. Nine AI habits get a red wavy underline, then the skill turns on and only the time and place are left"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero-light.svg" width="100%" alt="A long reply to 'what time tomorrow?' with a title, numbered items and a one-line summary. Each AI habit gets a red wavy underline, then everything fades and only '3시' (3 o'clock) is left, very large. A made-up sample">
+</picture>
 
 # power-humanizer
 
@@ -44,22 +47,26 @@ Asking an AI to sound less like an AI did not work. I tried most of the popular 
 
 So I read many AI texts side by side. They stayed alike even after every stock phrase was gone, because they opened the same way, put the emphasis in the same spot and closed the same way.
 
-<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-dark.gif">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-light.gif" width="800" alt="Three AI models get the same note about a fishing trip and all add a 'next time' vow and hashtags nobody asked for. With the skill on, the same request ends on a dry joke made from the note itself">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-en-light.svg" width="100%" alt="How three models ended a post from the same fishing note: all three start with 다음엔 (next time). With the skill it ends on a dry joke from the note">
 </picture>
-</p>
 
-These are real answers from Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5. All three added a "next time" vow nobody made and hashtags nobody asked for.
+These lines are from real answers by Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5. All three added a "next time" vow nobody made, and hashtags nobody asked for after it.
 
 Counted against human writing, the difference shows most in the shape of the text.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-en.png" width="760" alt="2,181 human texts against 5,642 Claude replies: three or more parentheses 5% and 43%, arrows 0.6% and 24%, lines ending in a colon 0% and 10%, three things 0.6% and 7%, summed up 0% and 6%"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-en-light.svg" width="100%" alt="2,181 human texts against 5,642 Claude replies: three or more parentheses 5% and 43%, arrows 0.6% and 24%, lines ending in a colon 0% and 10%, three things 0.6% and 7%, summed up 0% and 6%">
+</picture>
 
 ## Habits it fixes
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-en.png" width="760" alt="Seven habits marked in a made-up post: a title nobody asked for, a wind-up phrase, not A but B, everything in threes, translated comfort, ending on a vow, unrequested hashtags"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-en-light.svg" width="100%" alt="Seven habits marked in a made-up post: a title nobody asked for, a wind-up phrase, not A but B, everything in threes, translated comfort, ending on a vow, unrequested hashtags">
+</picture>
 
 It also fixes clipped noun endings, template headings such as "What I removed / what I added", and invented feelings or promises. The full list, with the cases where each one should stay, is in [tells.md](skills/natural-voice/references/tells.md) (Korean). People use these words too, so a single word is never enough to trigger an edit.
 
@@ -90,7 +97,10 @@ It prints each line that was caught, how to fix it and when to leave it, without
 
 On December 29, 2026, three models answered 20 writing requests, once without the skill and once after reading it. Another AI compared the 60 pairs without knowing which side used the skill.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-en.png" width="760" alt="60 pairs: picked as better 14 against 44, made something up 31 against 0, needlessly long 33 against 0, added unasked extras 22 against 1, too thin 0 against 22"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-en-light.svg" width="100%" alt="60 pairs: picked as better 14 against 44, made something up 31 against 0, needlessly long 33 against 0, added unasked extras 22 against 1, too thin 0 against 22">
+</picture>
 
 Two pairs were ties. Thin text is the weak spot, mostly in ad copy and words of comfort written from a short note. A note with more in it gives the skill more to write from. The habit rules caught 46 of the replies without the skill and 2 with it. They were built from those same replies, so the 46 is inflated. On texts the rules had not seen, they caught 2.8% of 181 human essays, 2.5% of 4,000 public petitions and 19.3% of 590 AI essays from 2025.
 

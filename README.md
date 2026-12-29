@@ -1,4 +1,7 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero.gif" width="880" alt="「내일 몇 시에 봐?」라는 물음에 제목, 번호, 한 줄 요약까지 붙은 답장이 온다. AI 말버릇 아홉 군데에 빨간 물결줄이 그어지고, 스킬을 켜자 「3시, 회사 앞 카페.」만 남는다"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero-light.svg" width="100%" alt="「내일 몇 시에 봐?」라는 물음에 제목, 번호, 한 줄 요약이 붙은 긴 답장이 온다. AI 말버릇마다 빨간 물결줄이 그어지고, 나머지가 사라지면서 「3시」만 크게 남는다. 설명하려고 지은 예문이다">
+</picture>
 
 # power-humanizer
 
@@ -17,7 +20,10 @@
 
 **재미있거나 쓸모 있었다면 오른쪽 위 ⭐ Star를 꼭 눌러 주세요.** 스타가 늘수록 같은 고민을 하는 사람이 이 스킬을 찾기 쉬워집니다.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/bingo.png" width="720" alt="AI 말투 빙고 열여섯 칸. 핵심은 세 가지입니다, 단순히 ~를 넘어, 좋은 질문이에요, 한 줄 요약, 직접 센 값입니다, 더 궁금한 점이 있으면 같은 말이 적혀 있다"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/phrases-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/phrases-light.svg" width="100%" alt="핵심은 세 가지입니다, 좋은 질문이에요, 단순히 기록을 넘어, 결론부터 말씀드리면, 한 줄 요약, 직접 센 값입니다 같은 AI 말투가 하나씩 켜지며 빨간 물결줄이 그어진다">
+</picture>
 
 ## 설치
 
@@ -50,22 +56,26 @@ AI에게 AI 티를 빼 달라고 해도 티는 남았습니다. 깃허브에서 
 
 그래서 AI가 쓴 글을 나란히 놓고 봤습니다. 「단순히 ~를 넘어」 같은 말을 다 지워도 글이 비슷했습니다. 첫 문장을 여는 방식, 강조하는 자리, 끝내는 방식이 같았기 때문입니다.
 
-<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-dark.gif">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-light.gif" width="800" alt="아빠와 낚시 간 이야기로 인스타 글을 부탁하자 AI 셋이 모두 「다음엔」으로 시작하는 다짐과 해시태그를 붙인다. 스킬을 켜고 같은 부탁을 하면 「낚시를 간 건지 라면을 먹으러 간 건지」로 끝난다">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/endings-light.svg" width="100%" alt="같은 낚시 메모로 AI 셋이 쓴 글의 끝. 다음엔 꼭 잡아 오겠습니다, 다음엔 진짜 잡는다, 다음엔 꼭 한 마리는 잡아 오겠다고. 스킬을 켜면 낚시를 간 건지 라면을 먹으러 간 건지로 끝난다">
 </picture>
-</p>
 
-세 모델(Claude Opus 5.6, Sonnet 5.6, Haiku 5.5)이 실제로 낸 답입니다. 셋 다 아무도 하지 않은 「다음엔」 다짐과 시키지 않은 해시태그를 붙였습니다.
+세 모델(Claude Opus 5.6, Sonnet 5.6, Haiku 5.5)이 실제로 낸 답에서 옮겼습니다. 셋 다 아무도 하지 않은 「다음엔」 다짐을 했고, 그 뒤에 시키지 않은 해시태그까지 붙였습니다.
 
 사람 글과 세어서 비교하면 모양에서 차이가 더 큽니다.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts.png" width="760" alt="사람 글 2,181편과 Claude 답 5,642개 비교. 괄호 셋 이상 5%와 43%, 화살표 0.6%와 24%, 콜론으로 끝난 줄 0%와 10%, 세 가지 0.6%와 7%, 정리했습니다 0%와 6%"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-light.svg" width="100%" alt="사람 글 2,181편과 Claude 답 5,642개 비교. 괄호 셋 이상 5%와 43%, 화살표 0.6%와 24%, 콜론으로 끝난 줄 0%와 10%, 세 가지 0.6%와 7%, 정리했습니다 0%와 6%">
+</picture>
 
 ## 고치는 버릇
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy.png" width="760" alt="지은 예문 한 편에 표시한 버릇 일곱 군데. 부탁하지 않은 제목, 앞세우는 표현, A가 아니라 B, 셋으로 묶기, 번역투 위로, 다짐으로 맺기, 시키지 않은 해시태그"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-light.svg" width="100%" alt="지은 예문 한 편에 표시한 버릇 일곱 군데. 부탁하지 않은 제목, 앞세우는 표현, A가 아니라 B, 셋으로 묶기, 번역투 위로, 다짐으로 맺기, 시키지 않은 해시태그">
+</picture>
 
 이 밖에 「~함」·「완료」로 끊은 문장, 「뺀 것 / 넣은 것」 같은 틀 제목, 말하지 않은 감동이나 약속을 지어내는 것도 고칩니다. 전체 목록과 그대로 두는 경우는 [tells.md](skills/natural-voice/references/tells.md)에 있습니다. 사람도 쓰는 말이라 낱말 하나만 보고 고치지는 않고, 되풀이되거나 하는 일이 없을 때 고칩니다.
 
@@ -188,7 +198,10 @@ post.md:5 [확인] 「다음엔 꼭 완주하겠습니다」 「다음엔」 다
 
 2026년 12월 29일에 글 부탁 20개를 세 모델(Opus 5.6, Sonnet 5.6, Haiku 5.5)에 스킬 없이 한 번, 스킬을 읽힌 뒤 한 번 돌려 60쌍을 만들었습니다. 다른 AI에게 어느 쪽이 스킬을 쓴 답인지 알리지 않고 고르게 했습니다.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results.png" width="760" alt="60쌍 비교. 더 나은 답으로 뽑힘 14 대 44, 없던 일을 지어냄 31 대 0, 필요 없이 길어짐 33 대 0, 안 시킨 것을 붙임 22 대 1, 내용이 얇음 0 대 22"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-light.svg" width="100%" alt="60쌍 비교. 더 나은 답으로 뽑힘 14 대 44, 없던 일을 지어냄 31 대 0, 필요 없이 길어짐 33 대 0, 안 시킨 것을 붙임 22 대 1, 내용이 얇음 0 대 22">
+</picture>
 
 나머지 2쌍은 비겼습니다. 약한 곳은 얇은 글입니다. 메모가 짧을 때 지어내지 않으려다 밋밋해지는 경우가 있고, 특히 광고 문구와 위로하는 말에서 그렇습니다. 메모에 있었던 일을 더 적어 주면 쓸 거리가 늘어납니다. 버릇 규칙에는 스킬 없는 답의 76.7%, 스킬을 쓴 답의 3.3%가 걸렸습니다. 이 60개를 보고 만든 규칙이라 76.7%는 높게 나온 값입니다. 처음 보는 글에서는 사람 에세이 181편 가운데 2.8%, 국민청원 4,000편 가운데 2.5%, 2025년에 나온 다른 AI 글 590편 가운데 19.3%가 걸렸습니다.
 
