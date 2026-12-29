@@ -141,34 +141,38 @@ const TALKS = {
   },
 };
 
+/** 휴대폰에서도 읽히게 이름표를 위에 두고 글자가 폭을 다 쓰게 한다. */
 function talk({ ask, before, after }) {
   return (c, en) => {
-    const X = 150;
-    const label = (ko, e, y, fill) => text(en ? e : ko, 0, y, 24, fill, { weight: "Bold", track: -0.02 });
+    const PLAIN = { weight: "Medium" };
+    const label = (ko, e, y, fill) => text(en ? e : ko, 0, y, 30, fill, { weight: "Bold", track: -0.02 });
     // 이모지는 윤곽선으로 바꿀 수 없어 보는 컴퓨터의 글꼴로 그린다
-    const emoji = (e, x, y) => (e ? `<text x="${x}" y="${y}" font-size="30">${e}</text>` : "");
-    let y = 34;
+    const emoji = (e, x, y) => (e ? `<text x="${x}" y="${y}" font-size="38">${e}</text>` : "");
+    let y = 36;
     let body = label("부탁", "Asked", y, c.soft);
+    y += 58;
     for (const s of ask) {
-      body += text(s, X, y, 32, c.soft, { weight: "Medium" });
-      y += 48;
+      body += text(s, 0, y, 40, c.soft, PLAIN);
+      y += 56;
     }
-    body += line(`M0 ${y - 16}H${W}`, c.line, 1.5);
+    body += line(`M0 ${y - 14}H${W}`, c.line, 1.5);
     y += 42;
     body += label("그냥 AI", "AI as is", y, c.red);
+    y += 60;
     for (const [s, pre, post] of before) {
-      const x = X + (pre ? 44 : 0);
-      body += emoji(pre, X, y) + marked(s, x, y, 31, c.ink, c.red, { weight: "Medium" }) + emoji(post, x + width(s.replaceAll("*", ""), 31, { weight: "Medium" }) + 10, y);
-      y += 54;
+      const x = pre ? 54 : 0;
+      body += emoji(pre, 0, y) + marked(s, x, y, 40, c.ink, c.red, PLAIN) + emoji(post, x + width(s.replaceAll("*", ""), 40, PLAIN) + 12, y);
+      y += 66;
     }
-    body += line(`M0 ${y - 16}H${W}`, c.ink, 2.5);
-    y += 50;
-    body += label("스킬 켬", "With skill", y - 4, c.ink);
+    body += line(`M0 ${y - 22}H${W}`, c.ink, 2.5);
+    y += 34;
+    body += label("스킬 켬", "With skill", y, c.ink);
+    y += 68;
     for (const s of after) {
-      body += text(s, X, y, 40, c.ink, { weight: "ExtraBold", track: -0.045 });
-      y += 60;
+      body += text(s, 0, y, 50, c.ink, { weight: "ExtraBold", track: -0.045 });
+      y += 70;
     }
-    return svg(y - 36, body);
+    return svg(y - 44, body);
   };
 }
 

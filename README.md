@@ -40,7 +40,7 @@ power-humanizer는 AI가 이런 티를 내지 않고 쓰게 하는 한국어 글
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/meeting-light.svg" width="100%" alt="회의 시간이 바뀌었다고 알려 달라는 부탁에 AI는 확성기 이모지와 제목, 확인 부탁을 붙인다. 스킬을 켜면 내일 회의 시간이 10시에서 11시로 바뀌었어요, 회의실은 그대로 3층이에요 두 문장이다">
 </picture>
 
-이걸 팀 채팅방에 붙여 넣으면 다들 압니다.
+확성기에 「일정 확인 부탁드립니다」까지 붙은 글을 팀 채팅방에 올리면 다들 AI가 쓴 줄 압니다.
 
 ### 고맙다는 말에 내가 안 한 다짐이 들어간다
 
