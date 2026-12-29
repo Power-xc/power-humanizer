@@ -4,8 +4,8 @@
   --muted: #59636e;
   --line: #d0d7de;
   --subtle: #f6f8fa;
-  --accent: #0969da;
-  --mark: #ffe48a;
+  --accent: #c9270d;
+  --mark: #ffd2c9;
 }
 :root[data-theme="dark"] {
   --bg: #0d1117;
@@ -13,8 +13,8 @@
   --muted: #9198a1;
   --line: #30363d;
   --subtle: #151b23;
-  --accent: #4493f8;
-  --mark: #6b4e00;
+  --accent: #ff6a50;
+  --mark: #7a2416;
 }
 :root {
   --ui: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;

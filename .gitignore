@@ -9,3 +9,4 @@ demos/node_modules/
 .agents/
 .codex/
 *.zip
+_site/

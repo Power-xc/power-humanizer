@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="card.css" />
+    <script src="timeline.js"></script>
+    <style>
+      .title {
+        left: 56px;
+        top: 60px;
+        font: 800 60px/70px var(--say);
+        letter-spacing: -0.055em;
+        white-space: nowrap;
+      }
+      .tool {
+        left: 56px;
+        top: 392px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font: 700 23px/40px var(--say);
+        letter-spacing: -0.03em;
+      }
+      .switch {
+        position: relative;
+        width: 68px;
+        height: 38px;
+        border-radius: 19px;
+      }
+      .knob {
+        position: absolute;
+        top: 4px;
+        width: 30px;
+        height: 30px;
+        border-radius: 15px;
+      }
+      .ask {
+        right: 48px;
+        top: 34px;
+        padding: 10px 20px 12px;
+        border-radius: 22px 22px 6px 22px;
+        background: var(--ink);
+        color: #fff;
+        font: 800 25px/34px var(--say);
+        letter-spacing: -0.04em;
+      }
+      .reply {
+        left: 440px;
+        top: 108px;
+        width: 392px;
+        border-radius: 22px 22px 22px 6px;
+        background: var(--sheet);
+        color: var(--ink);
+        overflow: hidden;
+        font: 500 18px/30px var(--wrote);
+        letter-spacing: -0.03em;
+      }
+      .reply .line {
+        position: absolute;
+        left: 26px;
+        white-space: nowrap;
+      }
+      b {
+        font-weight: 700;
+      }
+      .eg {
+        left: 56px;
+        top: 226px;
+        width: 330px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="abs title">이 답장,<br />AI 티 <span style="color: var(--red)">9군데</span></div>
+      <div class="abs note eg">AI 말버릇에 빨간 줄을 치고<br />고쳐 쓰는 한국어 글쓰기 스킬</div>
+      <div class="abs tool">
+        <span id="switch" class="switch"><span id="knob" class="knob"></span></span>power-humanizer
+      </div>
+      <div id="ask" class="abs ask">내일 몇 시에 봐?</div>
+      <div id="reply" class="abs reply"></div>
+    </div>
+    <script>
+      const LINES = [
+        [20, "<b style='font-size:24px'><mark>📌</mark> 내일 약속 안내</b>"],
+        [66, "문의하신 내용을 <mark>아래와 같이 정리했습니다</mark>."],
+        [98, "<mark>핵심은 세 가지입니다</mark>."],
+        [142, "<mark>1. <b>시간</b></mark>: 오후 3시"],
+        [174, "<mark>2. <b>장소</b></mark>: 회사 앞 카페"],
+        [206, "<mark>3. <b>준비물</b></mark>: 없음"],
+        [250, "<mark><b>한 줄 요약</b></mark>: 3시에 봬요!"],
+        [284, "<mark>더 궁금한 점이 있으면 말씀</mark>해 주세요 <mark>😊</mark>"],
+      ];
+      const HEIGHTS = [66, 104, 138, 182, 214, 246, 290, 330];
+      const T = { reply: 700, step: 210, flip: 4300, short: 4850 };
+      $("reply").innerHTML =
+        LINES.map(([top, html], i) => `<div id="l${i}" class="line" style="top:${top}px">${html}</div>`).join("") +
+        `<div id="short" class="line" style="top:24px;font:700 27px/40px var(--wrote);letter-spacing:-.04em">3시, 회사 앞 카페.</div>`;
+      window.DEMO = defineDemo({
+        width: 880,
+        height: 480,
+        end: 6000,
+        poster: 4000,
+        draw(t) {
+          fade($("ask"), t, -400);
+          let h = 0;
+          LINES.forEach((_, i) => {
+            const at = T.reply + i * T.step;
+            fade($(`l${i}`), t, at, 220, T.flip + 120 + (LINES.length - 1 - i) * 45, 140);
+            h = lerp(h, HEIGHTS[i], easeOutCubic(progress(t, at - 60, 260)));
+          });
+          h = lerp(h, 88, easeOutCubic(progress(t, T.flip + 380, 420)));
+          $("reply").style.height = `${h}px`;
+          $("reply").style.opacity = progress(t, T.reply - 80, 120);
+          fade($("short"), t, T.short, 300);
+          const on = easeOutCubic(progress(t, T.flip - 120, 240));
+          $("switch").style.background = on > 0.5 ? "#ff3b1d" : "#c9c7c0";
+          $("knob").style.left = `${4 + on * 30}px`;
+          $("knob").style.background = on > 0.5 ? "#ffffff" : "#ffffff";
+        },
+      });
+    </script>
+  </body>
+</html>

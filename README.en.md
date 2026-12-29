@@ -1,9 +1,4 @@
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-dark.gif">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-light.gif" width="800" alt="Three AI models get the same note about a fishing trip and all add a 'next time' vow and hashtags nobody asked for. With the skill on, the same request ends on a dry joke made from the note itself">
-</picture>
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/hero.gif" width="880" alt="Someone asks what time to meet tomorrow and gets a reply with a title, numbered items and a one-line summary. Nine AI habits get a red wavy underline, then the skill turns on and only the time and place are left"></p>
 
 # power-humanizer
 
@@ -14,9 +9,13 @@
 
 [한국어](README.md)
 
-AI has writing habits. power-humanizer is a Korean writing skill that finds them in the phrasing, the sentence shapes, the way a text unfolds and the headings nobody needed, then fixes them while keeping the writer's own voice. In Claude Code, hooks also check each reply and ask for one rewrite when a habit is still there.
+You ask what time to meet, and the answer comes back with a title, a numbered list and a one-line summary. power-humanizer is a Korean writing skill that finds AI habits like these and fixes them while keeping the writer's own voice.
 
-**If it helps, please give it a ⭐ Star at the top right.** Stars make it easier for people with the same problem to find it.
+### [Underline the AI habits in your text →](https://power-xc.github.io/power-humanizer/)
+
+It runs in the browser with nothing to install, and your text never leaves the page. It reads Korean.
+
+**If it was fun or useful, please give it a ⭐ Star at the top right.** Stars make it easier for people with the same problem to find it.
 
 The skill is written in Korean and its rules target Korean text. It covers translation to and from English, Japanese and Chinese, but it is not a general English humanizer. [docs/skill.en.md](docs/skill.en.md) is an English translation of the skill for reading.
 
@@ -41,27 +40,28 @@ Then ask as you normally would: "write an Instagram caption from this note", "fi
 
 ## Deleting words was not enough
 
-Asking an AI to sound less like an AI did not work. I tried most of the popular AI-trace removal skills on GitHub and was not happy with any of them.
+Asking an AI to sound less like an AI did not work. I tried most of the popular AI-trace removal skills on GitHub and was not happy with any of them. Writing from the tone and sentences competing brands actually use got better results, and it still felt like AI.
 
-Next I collected the tone, words, expressions and sentences that competing brands actually use, and had the model write from that. It got better, and it still felt like AI.
+So I read many AI texts side by side. They stayed alike even after every stock phrase was gone, because they opened the same way, put the emphasis in the same spot and closed the same way.
 
-So I generated many texts and read them side by side. Stock phrases such as "beyond simply ~" and "what matters in the end" were everywhere, but the texts stayed alike after those were gone. They opened the same way, broke paragraphs in the same places, put the emphasis in the same spot and closed the same way.
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-dark.gif">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/habits-light.gif" width="800" alt="Three AI models get the same note about a fishing trip and all add a 'next time' vow and hashtags nobody asked for. With the skill on, the same request ends on a dry joke made from the note itself">
+</picture>
+</p>
 
-The picture at the top is one case. Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5 got the same note, and all three added a vow nobody made and hashtags nobody asked for. Asked for the first paragraph of a rice cooker page, Opus and Sonnet produced the identical headline.
+These are real answers from Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5. All three added a "next time" vow nobody made and hashtags nobody asked for.
+
+Counted against human writing, the difference shows most in the shape of the text.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/counts-en.png" width="760" alt="2,181 human texts against 5,642 Claude replies: three or more parentheses 5% and 43%, arrows 0.6% and 24%, lines ending in a colon 0% and 10%, three things 0.6% and 7%, summed up 0% and 6%"></p>
 
 ## Habits it fixes
 
-| Where             | What it looks like                                                        | What the skill does                                   |
-| ----------------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Phrasing          | "beyond simply ~", "what matters in the end", "perhaps we"                | Drops the wind-up and says the thing                  |
-| Sentence shape    | "not A but B", "meaningful in that ~"                                     | States the fact when there is nothing to contrast     |
-| Endings           | Clipped noun endings, the same ending all paragraph                       | Joins sentences by reason and order                   |
-| Development       | Opens on empathy, reaches an insight, closes on "next time"               | Stops at what happened                                |
-| Translationese    | Korean that reads like translated English                                 | Uses what people say in Korean                        |
-| Over-structuring  | "What I removed / what I added", bold labels on every paragraph           | Turns it back into paragraphs unless readers scan it  |
-| Invention         | Weather, feelings, promises and effects that were never given             | Stays within the material and asks one thing if short |
+<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-en.png" width="760" alt="Seven habits marked in a made-up post: a title nobody asked for, a wind-up phrase, not A but B, everything in threes, translated comfort, ending on a vow, unrequested hashtags"></p>
 
-The full list, with the cases where each one should stay, is in [tells.md](skills/natural-voice/references/tells.md) (Korean). A single word is never enough to trigger an edit, because people use those words too.
+It also fixes clipped noun endings, template headings such as "What I removed / what I added", and invented feelings or promises. The full list, with the cases where each one should stay, is in [tells.md](skills/natural-voice/references/tells.md) (Korean). People use these words too, so a single word is never enough to trigger an edit.
 
 Comparison tables, checklists and install steps keep their structure. The writer's word choices, politeness level, jokes and clipped notes style stay as well. Flattening everything into short casual sentences would just be another AI style.
 
@@ -72,7 +72,7 @@ Comparison tables, checklists and install steps keep their structure. The writer
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/docs/architecture/flow-en-light.svg" alt="A start hook adds the baseline, the natural-voice skill reads the guide for the situation and writes, and a stop hook checks the reply against the habit rules and asks for one rewrite when something is caught">
 </picture>
 
-A hook adds a short baseline when the session starts. When you ask for a piece of writing, it adds the guide for that situation, such as social posts, ads or email. After the reply, 49 rules look for leftover habits. If something is caught, the model is told what and why, and rewrites once. The same check runs before a mail or messenger tool sends text, and AI signatures are removed there.
+A hook adds a short baseline when the session starts. When you ask for a piece of writing, it adds the guide for that situation, such as social posts, ads or email. After the reply, 51 rules look for leftover habits. If something is caught, the model is told what and why, and rewrites once. The same check runs before a mail or messenger tool sends text, and AI signatures are removed there.
 
 The hooks call no model and use no network. To follow up on edits, they keep your last request in a temporary folder on your computer and delete records older than a day when a new session starts.
 
@@ -90,18 +90,11 @@ It prints each line that was caught, how to fix it and when to leave it, without
 
 On December 29, 2026, three models answered 20 writing requests, once without the skill and once after reading it. Another AI compared the 60 pairs without knowing which side used the skill.
 
-| Out of 60                    | Without | With |
-| ---------------------------- | ------: | ---: |
-| Picked as the better reply   |      14 |   44 |
-| Invented something           |      31 |    0 |
-| Added something unrequested  |      22 |    1 |
-| Longer than needed           |      33 |    0 |
-| Too thin                     |       0 |   22 |
-| Caught by the habit rules    |      46 |    2 |
+<p align="center"><img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/results-en.png" width="760" alt="60 pairs: picked as better 14 against 44, made something up 31 against 0, needlessly long 33 against 0, added unasked extras 22 against 1, too thin 0 against 22"></p>
 
-Two pairs were ties. Thin text is the weak spot, mostly in ad copy and words of comfort written from a short note. A note with more in it gives the skill more to write from. The habit rules were built from these same 60 replies without the skill, so the 46 is inflated. On texts the rules had not seen, they caught 2.8% of 181 human essays, 2.5% of 4,000 public petitions and 18.8% of 590 AI essays from 2025.
+Two pairs were ties. Thin text is the weak spot, mostly in ad copy and words of comfort written from a short note. A note with more in it gives the skill more to write from. The habit rules caught 46 of the replies without the skill and 2 with it. They were built from those same replies, so the 46 is inflated. On texts the rules had not seen, they caught 2.8% of 181 human essays, 2.5% of 4,000 public petitions and 19.3% of 590 AI essays from 2025.
 
-One AI judge ran once, and no human has scored the replies yet. The method and an earlier 38-case run are in [docs/evaluation.md](docs/evaluation.md) (Korean).
+The comparison used 1.0.0. One AI judge ran once, and no human has scored the replies yet. The method and an earlier 38-case run are in [docs/evaluation.md](docs/evaluation.md) (Korean).
 
 It does not promise to pass AI detectors, does not plant typos to look human, and never removes sponsorship or AI-authorship labels.
 

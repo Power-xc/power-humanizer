@@ -63,7 +63,7 @@
   const HOLD = 2400,
     SEAM = 400,
     SEAM_FADE = 300;
-  function defineDemo({ width, height, end, draw }) {
+  function defineDemo({ width, height, end, poster, draw }) {
     const stage = document.getElementById("stage");
     stage.style.width = width + "px";
     stage.style.height = height + "px";
@@ -82,6 +82,7 @@
       width,
       height,
       end,
+      poster,
       duration: end + HOLD + SEAM,
       render(t) {
         if (!snap) prepare();

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="card.css" />
+    <script src="timeline.js"></script>
+    <style>
+      #stage {
+        padding: 48px 56px;
+      }
+      h1 + .note {
+        margin-top: 10px;
+        font-size: 18px;
+      }
+      /* bingo */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+        margin-top: 30px;
+        background: var(--line);
+        border: 2px solid var(--line);
+      }
+      .cell {
+        height: 128px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px;
+        background: var(--sheet);
+        font: 700 22px/1.42 var(--wrote);
+        letter-spacing: -0.04em;
+      }
+      .cell.on {
+        background: var(--red);
+        color: var(--ink);
+      }
+      /* anatomy */
+      .page {
+        left: 56px;
+        top: 160px;
+        width: 452px;
+        height: 560px;
+        border: 1px solid var(--line);
+        background: var(--sheet);
+      }
+      .row {
+        left: 88px;
+        width: 420px;
+        font: 500 21px/34px var(--wrote);
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .tie {
+        left: 508px;
+        width: 40px;
+        height: 1.5px;
+        background: var(--red);
+      }
+      .call {
+        left: 564px;
+        width: 270px;
+      }
+      .call b {
+        display: block;
+        font: 800 21px/28px var(--say);
+        letter-spacing: -0.035em;
+        color: var(--red-text);
+      }
+      .call span {
+        font: 500 16px/23px var(--say);
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+      /* charts */
+      .legend {
+        display: flex;
+        gap: 26px;
+        margin: 24px 0 14px;
+        font: 600 17px/24px var(--say);
+      }
+      .legend i,
+      .bar {
+        display: inline-block;
+        border-radius: 0 4px 4px 0;
+      }
+      .legend i {
+        width: 14px;
+        height: 14px;
+        margin-right: 9px;
+        border-radius: 3px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        height: 76px;
+        border-top: 1px solid var(--line);
+      }
+      .item > .name {
+        width: 238px;
+        font: 700 21px/28px var(--say);
+        letter-spacing: -0.035em;
+      }
+      .bars {
+        flex: 1;
+      }
+      .pair {
+        display: flex;
+        align-items: center;
+        height: 24px;
+        font: 700 18px/24px var(--say);
+        font-variant-numeric: tabular-nums;
+      }
+      .pair .bar {
+        height: 18px;
+        margin-right: 12px;
+      }
+      .foot {
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script>
+      const q = new URLSearchParams(location.search);
+      const [card, lang] = [q.get("card") ?? "bingo", q.get("lang") === "en" ? "en" : "ko"];
+      const pick = (ko, en) => (lang === "en" ? en : ko);
+      const GREY = "#a9a69e";
+      const RED = "#ff3b1d";
+
+      const BINGO = [
+        "핵심은<br>세 가지입니다", "단순히<br>~를 넘어", "좋은<br>질문이에요!", "결론부터<br>말씀드리면",
+        "완벽함이 아니라<br>꾸준함", "📌<br>한 줄 요약", "다음엔 꼭", "시작해 보는 건<br>어떨까요?",
+        "충분히<br>이해돼요", "작은 변화가 만드는<br>큰 차이", "직접<br>센 값입니다", "아래와 같이<br>정리했습니다",
+        "소중한 의견<br>감사합니다", "우셔도<br>괜찮아요", "뺀 것 /<br>넣은 것", "더 궁금한 점이<br>있으면",
+      ];
+      const LIT = [0, 5, 10, 15];
+
+      const PARTS = [
+        ["<b style='font-size:25px'>✨ 기록이 나를 바꾼 이유</b>", 1, pick("부탁하지 않은 제목", "A title nobody asked for"), pick("짧은 글이면 제목 없이 시작한다", "Start without one if the text is short")],
+        ["<mark>단순히 기록을 넘어,</mark> 글쓰기는<br>나를 표현하는 시간이 됩니다.", 2, pick("앞세우는 표현", "Wind-up phrase"), pick("빼고 하려던 말을 바로 쓴다", "Drop it and say the thing")],
+        ["중요한 것은 <mark>완벽함이 아니라</mark><br>꾸준함입니다.", 2, pick("A가 아니라 B", "“Not A but B”"), pick("아무도 A라고 안 했으면 B만 쓴다", "If nobody claimed A, just say B")],
+        ["<mark>핵심은 세 가지입니다.</mark><br>기록, 습관, 그리고 나.", 2, pick("셋으로 묶기", "Everything in threes"), pick("개수부터 세지 말고 내용을 쓴다", "Write the content, not the count")],
+        ["가끔은 <mark>쉬어 가도 괜찮아요.</mark>", 1, pick("번역투 위로", "Translated comfort"), pick("상대가 한 말을 받는다", "Answer what the person said")],
+        ["<mark>다음엔</mark> 더 꾸준히 써 보겠습니다.", 1, pick("다짐으로 맺기", "Ending on a vow"), pick("있었던 일에서 끝낸다", "Stop at what happened")],
+        ["<mark>#기록 #습관 #일상</mark>", 1, pick("시키지 않은 해시태그", "Unrequested hashtags"), pick("부탁받았을 때만 붙인다", "Only when asked")],
+      ];
+
+      const bars = (rows, max, unit) =>
+        rows
+          .map(
+            ([name, a, b]) =>
+              `<div class="item"><div class="name">${name}</div><div class="bars">${[[a, GREY], [b, RED]]
+                .map(([v, c]) => `<div class="pair"><span class="bar" style="width:${(v / max) * 440}px;background:${c};margin-right:${v ? 12 : 0}px"></span>${v}${unit}</div>`)
+                .join("")}</div></div>`,
+          )
+          .join("");
+      const legend = (a, b) => `<div class="legend"><span><i style="background:${GREY}"></i>${a}</span><span><i style="background:${RED}"></i>${b}</span></div>`;
+      const head = (title, note) => `<h1>${title}</h1><div class="note">${note}</div>`;
+
+      const CARDS = {
+        bingo: {
+          height: 736,
+          html: () =>
+            head(pick("AI 말투 빙고, 몇 칸이나 보셨나요?", "AI-ism bingo, Korean edition"), pick("모두 이 스킬이 찾아서 고치는 말입니다", "Every square is something this skill looks for")) +
+            `<div class="grid">${BINGO.map((x, i) => `<div class="cell${LIT.includes(i) ? " on" : ""}">${x}</div>`).join("")}</div>`,
+        },
+        anatomy: {
+          height: 768,
+          html: () => {
+            let y = 190;
+            return (
+              head(pick("한 편에 버릇이 일곱 군데", "Seven habits in one short post"), pick("설명하려고 지은 예문입니다", "A made-up sample for illustration")) +
+              `<div class="abs page"></div>` +
+              PARTS.map(([text, lines, name, fix]) => {
+                const h = lines * 34;
+                const mid = y + 17;
+                const out =
+                  `<div class="abs row" style="top:${y}px">${text}</div><div class="abs tie" style="top:${mid}px"></div>` +
+                  `<div class="abs call" style="top:${mid - 14}px"><b>${name}</b><span>${fix}</span></div>`;
+                y += Math.max(h, 34) + (lines === 2 ? 16 : 36);
+                return out;
+              }).join("")
+            );
+          },
+        },
+        counts: {
+          height: 664,
+          html: () =>
+            head(pick("AI는 사람보다 이만큼 자주 쓴다", "How much more often AI does it"), pick("이 모양이 한 번이라도 나온 글의 비율", "Share of texts where the shape appears at least once")) +
+            legend(pick("사람 글 2,181편", "2,181 human texts"), pick("Claude 답 5,642개", "5,642 Claude replies")) +
+            bars(
+              [
+                [pick("괄호 셋 이상", "3+ parentheses"), 5, 43],
+                [pick("화살표 →", "Arrows →"), 0.6, 24],
+                [pick("콜론으로 끝난 줄", "Lines ending in a colon"), 0, 10],
+                [pick("「세 가지」", "“세 가지” (three things)"), 0.6, 7],
+                [pick("「정리했습니다」", "“정리했습니다” (summed up)"), 0, 6],
+              ],
+              48,
+              "%",
+            ) +
+            `<div class="note foot">${pick("사람 글은 국민청원과 에세이, Claude 답은 대부분 작업 보고라서 정확한 배수보다 크기만 비교합니다.", "Human texts are petitions and essays; the replies are mostly work reports, so compare the scale, not the exact ratio.")}</div>`,
+        },
+        results: {
+          height: 664,
+          html: () =>
+            head(pick("같은 부탁 60쌍을 비교했더니", "60 pairs, same request"), pick("글 부탁 20개 × 모델 3개. 어느 쪽인지 가리고 다른 AI가 골랐습니다", "20 writing requests × 3 models, judged blind by another AI")) +
+            legend(pick("스킬 없음", "Without the skill"), pick("스킬 있음", "With the skill")) +
+            bars(
+              [
+                [pick("더 나은 답으로 뽑힘", "Picked as better"), 14, 44],
+                [pick("없던 일을 지어냄", "Made something up"), 31, 0],
+                [pick("필요 없이 길어짐", "Needlessly long"), 33, 0],
+                [pick("안 시킨 것을 붙임", "Added unasked extras"), 22, 1],
+                [pick("내용이 얇음", "Too thin"), 0, 22],
+              ],
+              48,
+              "",
+            ) +
+            `<div class="note foot">${pick("맨 아래가 이 스킬의 약한 곳입니다. 메모가 짧으면 글이 밋밋해질 때가 있습니다.", "The last row is the weak spot: with a very short note, the text can come out flat.")}</div>`,
+        },
+      };
+      const { height, html } = CARDS[card];
+      document.getElementById("stage").innerHTML = html();
+      window.DEMO = defineDemo({ width: 880, height, end: 0, draw() {} });
+    </script>
+  </body>
+</html>

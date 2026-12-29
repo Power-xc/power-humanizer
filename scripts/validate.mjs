@@ -17,7 +17,7 @@ const MAX_SKILL_LINES = 200;
 const BINARY = /\.(gif|png|jpe?g|mp4|woff2?|zip)$/i;
 const ALLOW = "validate-allow";
 const SAFE_EMAIL = /@(example\.(com|org|net)|anthropic\.com)$/;
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 const FORBIDDEN = [
   [/(?:\/Users\/|\/home\/|C:\\Users\\)[^/\\\s]+[/\\]/, "사용자 폴더의 절대 경로"], // validate-allow
   [/\b(?:sk-|gh[opusr]_|github_pat_|AKIA|AIza|xox[baprs]-|figd_)[\w-]{12,}/, "키처럼 보이는 값"], // validate-allow
