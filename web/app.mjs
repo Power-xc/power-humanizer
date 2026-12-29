@@ -15,6 +15,33 @@ const SAMPLES = {
 **한 줄 요약**: 3시에 봬요!
 
 더 궁금한 점이 있으면 언제든지 말씀해 주세요 😊`,
+  mail: `제목: [납품 일정 변경 안내] 납품일 12일로 조정 요청드립니다
+
+안녕하세요, 김 과장입니다.
+
+항상 저희를 믿고 거래해 주셔서 감사합니다.
+다름이 아니라 부품 입고가 지연되어 납품이 이틀 늦어지게 되었습니다.
+
+- **기존 납품일**: 10일
+- **변경 납품일**: 12일
+- **변경 사유**: 부품 입고 지연
+
+12일에는 차질 없이 납품할 수 있도록 최선을 다하겠습니다.
+추가로 궁금한 점이 있으시면 언제든지 말씀해 주세요.`,
+  report: `**이번 달 고객 문의 현황 보고**
+
+결론부터 말씀드리면, 문의는 줄었지만 환불은 늘었습니다.
+핵심은 세 가지입니다.
+
+1. **전체 문의**: 410건 → 320건
+2. **환불 문의**: 40건 → 55건
+3. **FAQ 개편**: 완료
+
+이는 단순한 감소를 넘어 고객 경험이 좋아졌다는 신호로 읽힙니다.
+
+**한 줄 요약**: 문의는 줄고 환불은 늘었다.
+
+필요하시면 더 자세히 정리해 드릴게요.`,
   post: `단순히 기록을 넘어, 글쓰기는 나를 표현하는 시간이 됩니다.
 결국 중요한 것은 완벽함이 아니라 꾸준함입니다.
 핵심은 세 가지입니다. 기록, 습관, 그리고 나.
@@ -63,7 +90,7 @@ function list(findings) {
   $("list").replaceChildren(
     ...[...groups.values()].map((group) => {
       const item = el("li");
-      item.append(el("b", [...new Set(group.map((f) => f.found.replace(/\*\*/g, "")))].slice(0, 4).join("  ")), el("p", group[0].fix));
+      item.append(el("b", [...new Set(group.map((f) => f.found.replace(/^\s*(?:\d+\.|-)\s+|\*\*/g, "")))].slice(0, 4).join(", ")), el("p", group[0].fix));
       if (group[0].except) item.append(el("small", `그대로 둬도 되는 때: ${group[0].except}`));
       return item;
     }),
@@ -98,12 +125,13 @@ $("text").addEventListener("input", run);
 $("text").addEventListener("scroll", () => ($("paper").scrollTop = $("text").scrollTop));
 document.querySelectorAll("[data-sample]").forEach((b) =>
   b.addEventListener("click", () => {
+    document.querySelectorAll("[data-sample]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     $("text").value = SAMPLES[b.dataset.sample] ?? "";
     run();
     if (!b.dataset.sample) $("text").focus();
   }),
 );
 $("share").addEventListener("click", (e) => copy(e.currentTarget, `이 글, AI 말버릇 ${count}군데 나왔다. 네 글도 넣어 봐 ${SITE}`));
-$("install").addEventListener("click", (e) => copy(e.currentTarget, "/plugin marketplace add Power-xc/power-humanizer\n/plugin install power-humanizer@power-humanizer"));
+$("install").addEventListener("click", (e) => copy(e.currentTarget, "npx skills add Power-xc/power-humanizer"));
 $("text").value = SAMPLES.meet;
 run();

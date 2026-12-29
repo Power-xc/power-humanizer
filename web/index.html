@@ -10,10 +10,10 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/social-preview.png" />
     <meta property="og:url" content="https://power-xc.github.io/power-humanizer/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><path d='M7 21c3-3 5 3 9 0s6 3 9 0' fill='none' stroke='%23ff3b1d' stroke-width='3.4' stroke-linecap='round'/></svg>" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><path d='M7 21c3-3 5 3 9 0s6 3 9 0' fill='none' stroke='%23ff5c40' stroke-width='3.4' stroke-linecap='round'/></svg>" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" />
     <link rel="stylesheet" href="style.css" />
     <script type="importmap">
       { "imports": { "node:fs": "./node-shim.mjs", "node:path": "./node-shim.mjs", "node:url": "./node-shim.mjs" } }
@@ -27,12 +27,15 @@
     </header>
     <main>
       <h1>이 글,<br />AI 티 날까?</h1>
-      <p class="lead">붙여 넣으면 AI가 자주 하는 말버릇에 빨간 줄을 칩니다. 글은 브라우저 밖으로 나가지 않아요.</p>
+      <p class="lead">답장, 메일, 보고서, 번역, SNS 글까지 무엇이든 붙여 넣어 보세요. AI 특유의 말투에 빨간 줄을 칩니다. 글은 브라우저 밖으로 나가지 않아요.</p>
       <div class="desk">
         <section class="sheet" aria-label="글">
           <div class="tabs">
-            <button data-sample="meet">답장 예시</button><button data-sample="post">인스타 글 예시</button
-            ><button data-sample="">내 글 넣기</button>
+            <button data-sample="meet" aria-pressed="true">답장</button>
+            <button data-sample="mail" aria-pressed="false">메일</button>
+            <button data-sample="report" aria-pressed="false">보고서</button>
+            <button data-sample="post" aria-pressed="false">SNS 글</button>
+            <button data-sample="" aria-pressed="false">내 글 넣기</button>
           </div>
           <div class="field">
             <div id="paper" aria-hidden="true"></div>
@@ -48,11 +51,12 @@
       </div>
       <p class="caveat">걸렸다고 AI가 쓴 글이라는 뜻은 아닙니다. 사람이 쓴 글도 2~3%는 걸려요.</p>
       <section class="next">
-        <h2>찾는 데서 끝내지 않고<br />고쳐서 써 주는 스킬</h2>
+        <h2>어디에 쓰든<br />AI 말투를 지워 주는 스킬</h2>
         <p>
-          Claude Code에 설치하면 답이 나올 때마다 이 버릇을 보고, 남아 있으면 스스로 다시 씁니다. claude.ai, Codex, Cursor에서도 쓸 수
-          있어요.
+          설치해 두면 채팅 답변도, 메일도, 보고서도 평소처럼 부탁하기만 하면 됩니다. Claude Code, Codex, Cursor, Gemini CLI,
+          Copilot에서 한 줄로 설치하고, claude.ai에는 ZIP을 올리면 돼요.
         </p>
+        <code>npx skills add Power-xc/power-humanizer</code>
         <div class="actions">
           <button id="install">설치 명령 복사</button>
           <a href="https://github.com/Power-xc/power-humanizer">★ 마음에 들면 Star</a>

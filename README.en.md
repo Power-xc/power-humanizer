@@ -14,7 +14,7 @@
 
 You asked what time to meet and got a notice. Nothing in it is wrong, and you can still tell an AI wrote it.
 
-power-humanizer is a Korean writing skill that keeps AI from writing like that. You ask the way you always do.
+power-humanizer is a skill that removes the AI voice from Korean text. It works wherever you use AI: chat answers, email, reports, notices, translation, social posts. You don't have to mention tone, just ask the way you always do.
 
 ### [Underline the AI habits in your text →](https://power-xc.github.io/power-humanizer/)
 
@@ -63,11 +63,16 @@ The request only said the team lead stayed late with me after my mistake. The AI
 
 All three are real answers by Claude Sonnet 5.6. The red lines mark what nobody asked for.
 
-## What to ask
+## Ask the way you always do
 
 | You want | You say |
 | --- | --- |
-| A new text | Went fishing with my dad, caught nothing, ate three cup noodles. Write an Instagram post |
+| An answer | Why do stocks fall when the exchange rate goes up? |
+| A second opinion | The offer pays 20% more but the commute is three hours a day. Should I take it? |
+| An email | Tell a client the delivery is two days late. The new date is the 12th |
+| A report | 320 inquiries this month, 410 last month. Write it up for my manager |
+| A translation | Put this English notice into Korean |
+| A social post | Went fishing with my dad, caught nothing, ate three cup noodles. Write a post |
 | An edit | Fix only the parts that sound like AI |
 | Your own voice | Here are three old posts. Write this one in my voice |
 | Typos only | Just check the typos |
