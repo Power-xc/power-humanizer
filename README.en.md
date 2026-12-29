@@ -97,7 +97,7 @@ On December 29, 2026, three models answered 20 writing requests, once without th
 | Too thin                     |       0 |   22 |
 | Caught by the habit rules    |      46 |    2 |
 
-Two pairs were ties. Thin text is the weak spot, mostly in ad copy and words of comfort written from a short note. One or two more facts in the note help. The habit rules were built from these same 60 replies without the skill, so the 46 is inflated. On texts the rules had not seen, they caught 2.8% of 181 human essays, 2.5% of 4,000 public petitions and 18.8% of 590 AI essays from 2025.
+Two pairs were ties. Thin text is the weak spot, mostly in ad copy and words of comfort written from a short note. A note with more in it gives the skill more to write from. The habit rules were built from these same 60 replies without the skill, so the 46 is inflated. On texts the rules had not seen, they caught 2.8% of 181 human essays, 2.5% of 4,000 public petitions and 18.8% of 590 AI essays from 2025.
 
 One AI judge ran once, and no human has scored the replies yet. The method and an earlier 38-case run are in [docs/evaluation.md](docs/evaluation.md) (Korean).
 
