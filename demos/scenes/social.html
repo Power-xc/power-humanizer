@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="shared.css" />
+    <script src="timeline.js"></script>
+    <style>
+      #stage {
+        background: #16140f;
+        color: #f3eee4;
+      }
+      .name {
+        left: 72px;
+        top: 64px;
+        font: 600 30px/40px var(--ui);
+        color: #9c968a;
+      }
+      .title {
+        left: 72px;
+        top: 128px;
+        font: 800 84px/100px var(--ui);
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+      }
+      .title span {
+        color: #ffd84d;
+      }
+      .card {
+        width: 368px;
+        height: 152px;
+        top: 416px;
+        padding: 26px 28px;
+        border-radius: 20px;
+        background: #fbf8f2;
+        color: #2a2620;
+        font: 700 29px/42px var(--ui);
+        letter-spacing: -0.02em;
+      }
+      .card small {
+        display: block;
+        font: 600 20px/28px var(--ui);
+        color: #736c60;
+      }
+      .card b {
+        padding: 2px 6px;
+        margin: 0 -6px;
+        background: #ffd84d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="abs name">power-humanizer</div>
+      <div class="abs title">AI도 글 쓰는<br /><span>버릇이 있습니다</span></div>
+      <div class="abs card" style="left: 72px"><small>AI 1</small><b>다음엔</b> 꼭 잡아 오겠습니다.</div>
+      <div class="abs card" style="left: 456px"><small>AI 2</small><b>다음엔</b> 진짜 잡는다</div>
+      <div class="abs card" style="left: 840px"><small>AI 3</small><b>다음엔</b> 꼭 한 마리는 잡아 오겠다고</div>
+    </div>
+    <script>
+      window.DEMO = defineDemo({ width: 1280, height: 640, end: 0, draw() {} });
+    </script>
+  </body>
+</html>

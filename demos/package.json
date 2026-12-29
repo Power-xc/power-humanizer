@@ -1,0 +1,12 @@
+{
+  "name": "power-humanizer-demos",
+  "private": true,
+  "type": "module",
+  "description": "README 데모 GIF와 공유 이미지를 만드는 렌더러",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

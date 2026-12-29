@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="shared.css" />
+    <script src="timeline.js"></script>
+    <style>
+      .ask {
+        right: 40px;
+        top: 24px;
+        padding: 10px 16px;
+        border-radius: 16px 16px 4px 16px;
+        background: var(--subtle);
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .label {
+        font: 600 13px/18px var(--ui);
+        color: var(--muted);
+      }
+      .answer {
+        top: 104px;
+        width: 256px;
+        height: 178px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 23px;
+      }
+      .mark {
+        padding: 2px 4px;
+        margin: 0 -4px;
+        border-radius: 3px;
+        background: linear-gradient(var(--mark), var(--mark)) no-repeat left / 0% 100%;
+        -webkit-box-decoration-break: clone;
+      }
+      .after {
+        left: 40px;
+        top: 330px;
+        width: 800px;
+        padding: 16px 20px;
+        border: 1.5px solid var(--accent);
+        border-radius: 12px;
+        font-size: 17px;
+        line-height: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="ask" class="abs ask">
+        아빠랑 낚시 갔는데 한 마리도 못 잡고 컵라면만 세 개 먹고 옴. 인스타에 올릴 글 써줘
+      </div>
+      <div id="after-label" class="abs label" style="left: 40px; top: 304px; color: var(--accent)">
+        AI 2에 power-humanizer를 켜고 같은 부탁
+      </div>
+      <div id="after" class="abs after">
+        아빠랑 저수지 낚시. 물고기는 한 마리도 못 잡았는데 컵라면은 세 개 먹고 옴<br />낚시를 간 건지 라면을 먹으러
+        간 건지
+      </div>
+    </div>
+    <script>
+      // 세 모델이 실제로 낸 답에서 옮긴 줄이다. 길어서 뺀 줄은 있지만 고친 줄은 없다.
+      const ANSWERS = [
+        [
+          "저수지 보면서 먹는 컵라면은<br>진짜 맛있었다.",
+          "다음엔 꼭 잡아 오겠습니다.",
+          "일단 컵라면부터 넉넉히 챙기고요 🍜",
+          "#주말일상 #아빠랑낚시 #저수지낚시",
+        ],
+        [
+          "그래도 저수지 바람 맞으면서<br>아빠랑 멍때린 시간은 월척이었다",
+          "다음엔 진짜 잡는다",
+          "(컵라면은 또 챙긴다)",
+          "#낚시 #꽝 #컵라면맛집 #저수지",
+        ],
+        [
+          "저수지 바람이 생각보다 차서<br>라면이 제일 맛있었어요.",
+          "다음엔 꼭 한 마리는 잡아 오겠다고",
+          "아빠랑 약속했습니다.",
+          "#낚시 #주말 #저수지 #컵라면",
+        ],
+      ];
+      const LEFT = 40,
+        STEP = 272;
+      const T = { answers: 700, mark: 2300, tags: 3300, after: 4700 };
+      const END = 5600;
+      ANSWERS.forEach(([body, vow, rest, tags], i) => {
+        $("stage").insertAdjacentHTML(
+          "beforeend",
+          `<div id="label${i}" class="abs label" style="left:${LEFT + i * STEP}px;top:78px">AI ${i + 1}</div>` +
+            `<div id="answer${i}" class="abs answer" style="left:${LEFT + i * STEP}px">${body}<br><span class="mark vow">${vow}</span><br>${rest}<br><br><span class="mark tags">${tags}</span></div>`,
+        );
+      });
+      const mark = (selector, t, start) =>
+        document.querySelectorAll(`#stage ${selector}`).forEach((el, i) => {
+          el.style.backgroundSize = `${easeOutCubic(progress(t, start + i * 160, 320)) * 100}% 100%`;
+        });
+      window.DEMO = defineDemo({
+        width: 880,
+        height: 432,
+        end: END,
+        draw(t) {
+          fade($("ask"), t, 0);
+          ANSWERS.forEach((_, i) => {
+            fade($(`label${i}`), t, T.answers + i * 200);
+            fade($(`answer${i}`), t, T.answers + i * 200);
+          });
+          mark(".vow", t, T.mark);
+          mark(".tags", t, T.tags);
+          fade($("after-label"), t, T.after);
+          fade($("after"), t, T.after + 200);
+        },
+      });
+    </script>
+  </body>
+</html>
