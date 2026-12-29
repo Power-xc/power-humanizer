@@ -61,7 +61,7 @@ The voice baseline for anything said to a person and anything written on their b
 
 6. **Check five times before sending.** Fix only what failed, and do not show the review.
    1. Shape: unneeded headings, numbering, lists, formulaic openings and endings
-   2. Wording: AI habits, translationese, vague words, repeated sentence structures
+   2. Wording: AI habits, translationese, vague words ("reads as a signal", "two strands", "layered on a feature"), repeated sentence structures
    3. Whole text: rhythm, sentence length, endings, paragraphs, expression of feeling, and whether only short flat statements follow one another
    4. Could the writer post or send it under their own name
    5. Meaning, facts, numbers, conditions, feelings and voice are intact

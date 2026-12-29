@@ -20,6 +20,14 @@ power-humanizer는 AI가 이런 티를 내지 않고 쓰게 하는 한국어 글
 
 글을 붙여 넣으면 AI 티 나는 데에 빨간 줄을 쳐 줍니다. 설치할 것도 없고, 넣은 글은 브라우저 밖으로 나가지 않습니다.
 
+설치는 한 줄입니다. Claude Code, Codex, Cursor, Gemini CLI, Copilot에서 됩니다.
+
+```sh
+npx skills add Power-xc/power-humanizer
+```
+
+터미널이 낯설면 [ZIP을 내려받아](https://github.com/Power-xc/power-humanizer/releases/latest/download/natural-voice.zip) claude.ai 설정의 스킬 화면에 올리면 됩니다.
+
 **재미있거나 쓸모 있었다면 오른쪽 위 ⭐ Star를 꼭 눌러 주세요.** 스타가 늘수록 같은 고민을 하는 사람이 이 스킬을 찾기 쉬워집니다.
 
 ## AI에게 말을 걸면 생기는 일
@@ -60,31 +68,35 @@ power-humanizer는 AI가 이런 티를 내지 않고 쓰게 하는 한국어 글
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/phrases-light.svg" width="100%" alt="핵심은 세 가지입니다, 좋은 질문이에요, 단순히 기록을 넘어, 결론부터 말씀드리면, 한 줄 요약, 직접 센 값입니다 같은 AI 말투가 하나씩 켜지며 빨간 물결줄이 그어진다">
 </picture>
 
+이런 말은 이렇게 바뀝니다. 설명하려고 지은 예문입니다.
+
+| AI가 쓴 말 | 고친 말 |
+| --- | --- |
+| 좋은 질문이에요! 반품은 7일 안에 가능합니다. | 반품은 7일 안에 하시면 됩니다. |
+| 핵심은 세 가지입니다. 가격, 위치, 주차입니다. | 가격과 위치, 주차를 보면 됩니다. |
+| 고객 응대를 두 갈래로 나눴습니다. 전화와 채팅입니다. | 고객 응대를 전화와 채팅으로 나눴습니다. |
+| 이번 달 매출은 회복 신호로 읽힙니다. | 이번 달 매출을 보면 회복되는 것 같습니다. |
+| 직접 센 값은 12개입니다. | 세어 보니 12개였습니다. |
+| 단순한 카페를 넘어 동네의 쉼터가 됩니다. | 동네 사람들이 쉬었다 가는 카페입니다. |
+| 비가 와서 아쉬웠지만, 그래서 더 특별한 하루였습니다. | 비가 와서 아쉬웠습니다. |
+
 사람도 쓰는 말이라 한 번 나왔다고 고치지는 않습니다. 되풀이되거나 빼도 뜻이 그대로일 때 고칩니다.
 
-## 설치
+## 이렇게 부탁하면 됩니다
 
-Claude Code에서는 플러그인으로 설치합니다. 글을 쓰는 스킬과, 답이 나온 뒤 AI 티를 한 번 더 확인하는 훅이 함께 들어갑니다.
+| 하고 싶은 일 | 하는 말 |
+| --- | --- |
+| 새로 쓰기 | 아빠랑 낚시 갔는데 한 마리도 못 잡고 컵라면만 세 개 먹고 옴. 인스타 글 써줘 |
+| 고치기 | 이 글 AI 티 나는 데만 고쳐줘 |
+| 내 말투로 쓰기 | 예전에 쓴 글 세 개 붙일게. 내 말투로 써줘 |
+| 오타만 보기 | 오타만 봐줘 |
+| 의견만 듣기 | 어디가 AI 같은지만 알려줘. 고치지는 마 |
+
+Claude Code에서는 플러그인으로 설치하면 더 좋습니다. 답이 나온 뒤 AI 티가 남았는지 한 번 더 보고, 남았으면 다시 쓰게 합니다.
 
 ```text
 /plugin marketplace add Power-xc/power-humanizer
 /plugin install power-humanizer@power-humanizer
-```
-
-Codex, Cursor, Gemini CLI, Copilot에서는 프로젝트 폴더에서 실행합니다. 스킬만 들어가고, 답을 다시 확인하는 훅은 빠집니다.
-
-```sh
-npx github:Power-xc/power-humanizer --tool agents
-```
-
-claude.ai에서는 [릴리스](https://github.com/Power-xc/power-humanizer/releases/latest)의 `natural-voice.zip`을 내려받아 설정의 스킬 화면에 올립니다.
-
-설치한 뒤에는 평소처럼 부탁하면 됩니다.
-
-```text
-주말에 아빠랑 낚시 갔는데 한 마리도 못 잡고 컵라면만 세 개 먹고 옴. 인스타에 올릴 글 써줘
-이 글 AI 티 나는 데만 고쳐줘
-예전에 쓴 글 세 개 붙일게. 내 말투로 써줘
 ```
 
 ## 낱말만 지우면 티가 남는다
@@ -98,12 +110,7 @@ AI 흔적을 지운다는 스킬은 스타 많은 것부터 웬만큼 다 써 �
 
 낱말이 달라도 끝내는 방식이 같았습니다. 그래서 이 스킬은 낱말과 함께 글을 여는 방식, 강조하는 자리, 끝내는 방식까지 봅니다.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-dark.svg">
-  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-light.svg" width="100%" alt="지은 예문 한 편에 표시한 버릇 일곱 군데. 부탁하지 않은 제목, 앞세우는 표현, A가 아니라 B, 셋으로 묶기, 번역투 위로, 다짐으로 맺기, 시키지 않은 해시태그">
-</picture>
-
-설명하려고 지은 예문입니다. 전체 목록은 [tells.md](skills/natural-voice/references/tells.md)에 있습니다.
+전체 목록은 [tells.md](skills/natural-voice/references/tells.md)에 있습니다.
 
 ## 내 말투는 남는다
 
@@ -121,6 +128,18 @@ AI 흔적을 지운다는 스킬은 스타 많은 것부터 웬만큼 다 써 �
 메모가 너무 짧으면 지어내지 않는 만큼 글이 밋밋해질 수 있습니다. 있었던 일을 한두 가지 더 적어 주면 나아집니다. 사람이 매긴 점수는 아직 없습니다.
 
 ## 더 알아보기
+
+<details>
+<summary><b>글 한 편에 표시해 보면</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-dark.svg">
+  <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/assets/demos/anatomy-light.svg" width="100%" alt="지은 예문 한 편에 표시한 버릇 일곱 군데. 부탁하지 않은 제목, 앞세우는 표현, A가 아니라 B, 셋으로 묶기, 번역투 위로, 다짐으로 맺기, 시키지 않은 해시태그">
+</picture>
+
+설명하려고 지은 예문입니다.
+
+</details>
 
 <details>
 <summary><b>긴 글은 어떻게 달라지나: 인스타 글, 리뷰 답글, 팀 공지</b></summary>
@@ -226,7 +245,7 @@ AI 흔적을 지운다는 스킬은 스타 많은 것부터 웬만큼 다 써 �
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/docs/architecture/flow-light.svg" alt="부탁이 들어오면 시작 훅이 기준과 상황을 넣고, natural-voice 스킬이 상황별 문서를 읽어 글을 쓴다. 종료 훅이 버릇 규칙으로 답을 보고, 걸리면 한 번 다시 쓰게 하고 통과하면 내보낸다">
 </picture>
 
-세션을 시작하면 훅이 짧은 기준을 넣습니다. 글을 써 달라거나 고쳐 달라는 부탁이 오면 인스타, 광고, 메일처럼 상황에 맞는 기준을 더하고, 답이 나온 뒤에는 규칙 51개로 버릇이 남았는지 봅니다. 걸리면 어디가 왜 걸렸는지 알려 주고 한 번만 다시 쓰게 합니다. 메일이나 메신저 도구로 글을 보내기 전에도 같은 규칙으로 보고, AI가 붙인 서명이 있으면 지우게 합니다.
+세션을 시작하면 훅이 짧은 기준을 넣습니다. 글을 써 달라거나 고쳐 달라는 부탁이 오면 인스타, 광고, 메일처럼 상황에 맞는 기준을 더하고, 답이 나온 뒤에는 규칙 54개로 버릇이 남았는지 봅니다. 걸리면 어디가 왜 걸렸는지 알려 주고 한 번만 다시 쓰게 합니다. 메일이나 메신저 도구로 글을 보내기 전에도 같은 규칙으로 보고, AI가 붙인 서명이 있으면 지우게 합니다.
 
 훅은 모델을 따로 부르지 않고 인터넷에 연결하지도 않습니다. 이어지는 부탁을 알아보려고 방금 한 부탁을 내 컴퓨터의 임시 폴더에 적어 두고, 하루가 지난 기록은 새 세션을 열 때 지웁니다.
 
@@ -259,7 +278,7 @@ post.md:5 [확인] 「다음엔 꼭 완주하겠습니다」 「다음엔」 다
 <details>
 <summary><b>새 버전으로 바꾸기</b></summary>
 
-플러그인은 `/plugin marketplace update power-humanizer` 다음 `/plugin update power-humanizer@power-humanizer`를 실행합니다. `npx`로 설치했으면 같은 명령을 다시 실행합니다. 직접 고친 스킬은 덮어쓰지 않고 알려 주며, 덮어쓰려면 `--force`를 붙입니다.
+플러그인은 `/plugin marketplace update power-humanizer` 다음 `/plugin update power-humanizer@power-humanizer`를 실행합니다. `npx skills add`로 설치했으면 `npx skills update`를 실행합니다. `npx github:Power-xc/power-humanizer`로 설치했으면 같은 명령을 다시 실행합니다. 이때 직접 고친 스킬은 덮어쓰지 않고 알려 주며, 덮어쓰려면 `--force`를 붙입니다.
 
 </details>
 

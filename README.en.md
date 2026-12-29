@@ -20,6 +20,14 @@ power-humanizer is a Korean writing skill that keeps AI from writing like that. 
 
 Paste some Korean text and it marks the parts that sound like AI. There is nothing to install, and your text never leaves the browser.
 
+One line installs it in Claude Code, Codex, Cursor, Gemini CLI or Copilot.
+
+```sh
+npx skills add Power-xc/power-humanizer
+```
+
+Without a terminal, [download the ZIP](https://github.com/Power-xc/power-humanizer/releases/latest/download/natural-voice.zip) and upload it on the Skills screen of claude.ai.
+
 **If it was fun or useful, please give it a ⭐ Star at the top right.** Stars make it easier for people with the same problem to find it.
 
 The skill is written in Korean and its rules target Korean text. It covers translation to and from English, Japanese and Chinese, but it is not a general English humanizer. [docs/skill.en.md](docs/skill.en.md) is an English translation of the skill for reading.
@@ -55,24 +63,22 @@ The request only said the team lead stayed late with me after my mistake. The AI
 
 All three are real answers by Claude Sonnet 5.6. The red lines mark what nobody asked for.
 
-## Install
+## What to ask
 
-In Claude Code, install the plugin. It brings the skill and the hooks.
+| You want | You say |
+| --- | --- |
+| A new text | Went fishing with my dad, caught nothing, ate three cup noodles. Write an Instagram post |
+| An edit | Fix only the parts that sound like AI |
+| Your own voice | Here are three old posts. Write this one in my voice |
+| Typos only | Just check the typos |
+| An opinion only | Tell me which parts sound like AI. Don't change anything |
+
+In Claude Code the plugin does a little more. It checks each reply for leftover AI habits and asks for one rewrite when it finds some.
 
 ```text
 /plugin marketplace add Power-xc/power-humanizer
 /plugin install power-humanizer@power-humanizer
 ```
-
-For Codex, Cursor, Gemini CLI or Copilot, run this in your project folder. It installs the skill without the hooks.
-
-```sh
-npx github:Power-xc/power-humanizer --tool agents
-```
-
-For claude.ai, download `natural-voice.zip` from the [latest release](https://github.com/Power-xc/power-humanizer/releases/latest) and upload it on the Skills screen in settings.
-
-Then ask as you normally would: "write an Instagram caption from this note", "fix only the parts that sound like AI", "here are three old posts, write this one in my voice".
 
 ## Deleting words was not enough
 
@@ -140,7 +146,7 @@ The comparison used 1.0.0. One AI judge ran once, and no human has scored the re
   <img src="https://raw.githubusercontent.com/Power-xc/power-humanizer/main/docs/architecture/flow-en-light.svg" alt="A start hook adds the baseline, the natural-voice skill reads the guide for the situation and writes, and a stop hook checks the reply against the habit rules and asks for one rewrite when something is caught">
 </picture>
 
-A hook adds a short baseline when the session starts. When you ask for a piece of writing, it adds the guide for that situation, such as social posts, ads or email. After the reply, 51 rules look for leftover habits. If something is caught, the model is told what and why, and rewrites once. The same check runs before a mail or messenger tool sends text, and AI signatures are removed there.
+A hook adds a short baseline when the session starts. When you ask for a piece of writing, it adds the guide for that situation, such as social posts, ads or email. After the reply, 54 rules look for leftover habits. If something is caught, the model is told what and why, and rewrites once. The same check runs before a mail or messenger tool sends text, and AI signatures are removed there.
 
 The hooks call no model and use no network. To follow up on edits, they keep your last request in a temporary folder on your computer and delete records older than a day when a new session starts.
 
@@ -162,7 +168,7 @@ It prints each line that was caught, how to fix it and when to leave it, without
 <details>
 <summary><b>Update</b></summary>
 
-For the plugin, run `/plugin marketplace update power-humanizer` and then `/plugin update power-humanizer@power-humanizer`. If you used `npx`, run the same command again. Skills you edited are left alone unless you add `--force`.
+For the plugin, run `/plugin marketplace update power-humanizer` and then `/plugin update power-humanizer@power-humanizer`. If you installed with `npx skills add`, run `npx skills update`. If you used `npx github:Power-xc/power-humanizer`, run the same command again; skills you edited are left alone unless you add `--force`.
 
 </details>
 
